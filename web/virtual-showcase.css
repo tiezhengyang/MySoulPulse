@@ -1,0 +1,69 @@
+:root[data-theme=virtual]{
+ --msp-tone:#80c6ff;--msp-title:#92cfff;--msp-on:#091e34;--msp-sub:#b9c3d3;
+ --pink:var(--msp-tone);--pink-strong:#76beff;--pink-wash:#7dc1ff16;
+ --accent-ink:var(--msp-on);--accent-line:#7bc4ff77;--accent-glow:#7bc4ff30;--bg:#11151c;
+}
+body{background:#11151c}
+body .topbar{background:rgb(17 21 28 / 97%)}
+.topbar .brand img{filter:hue-rotate(98deg) saturate(1.6)}
+.topbar a.btn-ghost{background:none;border-color:#ffffff29;color:var(--msp-ink)}
+.topbar a.btn-ghost:hover,.hero .btn-outline:hover{background:var(--pink-wash);border-color:var(--accent-line)}
+#virtual-home{background:radial-gradient(ellipse 39% 550px at 74% 300px,#448ad42b,transparent)}
+.hero .desc strong{font-weight:550;color:var(--msp-sub)}
+#virtual-home .hero{padding-block:clamp(40px,5.3vw,82px)}
+#virtual-home .film{
+ display:block;appearance:none;padding:0;cursor:pointer;color:white;background:#1c2736;position:relative;
+ isolation:isolate;aspect-ratio:9/16;overflow:hidden;width:100%;border:none;border-radius:16px;
+ font-family:inherit;box-shadow:0 0 0 1px #cde2ff22;transition:box-shadow .2s ease;
+}
+#virtual-home .film.hero-stage{
+ width:min(100%,clamp(252px,min(24.5vw,38svh),350px));justify-self:center;border-radius:20px;
+ box-shadow:0 0 0 7px #202c3c,0 0 0 8px #7587a255,0 18px 45px #030d2066;
+}
+.film>img,.film>video{display:block;position:absolute;inset:0;object-fit:cover;width:100%;height:100%;pointer-events:none}
+.film>video{opacity:0}
+.film.is-playing>video{opacity:1}
+.film:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 73%,#040a1699);pointer-events:none}
+.film .clip-bottom,.hero-stage .chip{position:absolute;display:flex;align-items:center;z-index:1}
+.film .clip-bottom{inset:auto 12px 12px;gap:9px;font:600 12px/1.25 system-ui;text-shadow:0 1px 4px #0008}
+.film .time{margin-left:auto;font:550 12px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+
+
+.hero-stage .chip{gap:7px;top:14px;left:14px;padding:6px 11px;border-radius:22px;font-size:12px;font-weight:600;background:#10182699;border:1px solid #ffffff2b;backdrop-filter:blur(10px)}
+.hero-stage .chip:before{content:"";width:6px;height:6px;background:var(--msp-title);border-radius:50%}
+
+.hero-stage .clip-bottom{inset:auto 16px 16px;font-size:14px}
+.film .meter{display:block;position:absolute;height:3px;background:var(--msp-tone);inset:auto 0 0;z-index:2;transform:scaleX(var(--played,0));transform-origin:left}
+#virtual-home .film:is(:focus-visible,.is-playing){box-shadow:0 0 0 2px var(--msp-tone),0 10px 32px #07193560}
+#virtual-home .landing-section,#library{width:min(92%,calc(var(--msp-width) - 2 * var(--msp-space)));margin-inline:auto}
+#library{scroll-margin-top:135px;padding-block:clamp(26px,3vw,46px);border-top:1px solid #ffffff16}
+.library-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.library-heading h2{font-size:clamp(24px,2.1vw,32px);line-height:1.25;letter-spacing:-.025em;margin:0}
+.library-heading p{color:var(--msp-sub);font-size:14px;margin:0}
+.char-grid{list-style:none;padding:0;margin:0;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.24vw,20px)}
+.touch-tip{display:none}
+@media(hover:none){.touch-tip{display:inline}.mouse-tip{display:none}}
+@media(max-width:840px){
+ #virtual-home .hero{padding-bottom:42px}
+ #virtual-home .film.hero-stage{width:min(82%,302px)}
+ #virtual-home .film{border-radius:12px}
+ .film .clip-bottom{inset:auto 9px 9px;gap:6px}
+ .film .time{font-size:11px}
+ .char-grid{gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #library{max-width:630px}
+}
+@media(max-width:650px){
+ .char-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #virtual-home .hero{padding-top:32px;gap:35px}
+ .library-heading{margin-bottom:18px}
+ .library-heading p{font-size:13px}
+ .topbar-right .btn-ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){#virtual-home .film{transition:none}}
+.hero .cta-row .btn-primary{gap:.5em}
+@media(min-width:651px) and (max-width:840px){.char-grid .film .clip-bottom{inset:auto 6px 7px;gap:5px}}
+.char-grid [data-slot="03"] > :is(img,video){transform-origin:top center;transform:scale(1.10)}
+.char-grid .film-state,.char-grid .time{text-shadow:0 1px 3px #000}
+
+#virtual-home #advertising-title span{display:inline-block;max-width:100%}

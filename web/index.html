@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="virtual">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 虚拟直播 · MySoulPulse</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="msp-gallery.css">
+<link rel="stylesheet" href="msp-scenarios.css">
+<link rel="stylesheet" href="msp-intro-polish.css">
+<link rel="stylesheet" href="role-nav.css">
+<link rel="stylesheet" href="virtual-showcase.css">
+<script defer src="virtual-showcase.js"></script><link rel="stylesheet" href="msp-nav.css"></head><body>
+<header class="topbar">
+<div class="brand-group"><a class="brand" href="index.html"><img src="assets/logo-horizontal-mintgreen.png" alt="MySoulPulse"></a>
+<button class="btn" type="button" id="download" aria-haspopup="dialog">下载</button></div>
+<nav class="topnav" aria-label="直播类别"><a href="intro-real-zh.html">AI真人直播</a><a href="index.html" aria-current="page">AI虚拟直播</a><a id="rolesNav" href="roles.html?lang=zh&amp;from=virtual#library">AI网红仓库</a></nav>
+<div class="topbar-right"><a class="globe" href="intro-virtual-en.html" hreflang="en" aria-label="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+<a class="btn btn-ghost btn-sm" href="login.html?theme=virtual">登录</a><a class="btn btn-primary" href="msp-studio-virtual.html">开始创作</a></div></header>
+<main id="virtual-home">
+<section class="hero" aria-labelledby="intro-title">
+<div><h1 id="intro-title">AI 虚拟角色，<br>走进你的<span class="accent">直播间</span>。</h1>
+<p class="desc">24小时AI主播矩阵不间断开播<br><strong>打赏收益持续进账</strong></p>
+<div class="cta-row"><a class="btn btn-primary" href="msp-studio-virtual.html">进入虚拟工作台 <span aria-hidden="true">→</span></a>
+<a class="btn btn-outline" href="roles.html?lang=zh&amp;from=virtual#edit">创建真人直播人设</a></div>
+<div class="hero-notes"><p>准备好视频切片，设置提示词和礼物，即可在本地试播。</p></div></div>
+<button type="button" class="film hero-stage" data-slot="hero" aria-label="虚拟直播预览" aria-pressed="false">
+<img src="assets/virtual-preview/hero.jpg" fetchpriority="high" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/hero.mp4" aria-hidden="true"></video>
+<span class="chip">虚拟直播预览</span><span class="clip-bottom"><span class="film-state"></span><span class="time">0:30</span></span>
+<span class="meter"></span></button>
+</section>
+<section id="library" aria-labelledby="library-title">
+<div class="library-heading"><h2 id="library-title">直播后台视频</h2>
+</div>
+<ol id="char-grid" class="char-grid"><li><button type="button" class="film char-card" data-slot="01" aria-label="直播后台视频 01" aria-pressed="false">
+<img src="assets/virtual-preview/01.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/01.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:30</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="02" aria-label="直播后台视频 02" aria-pressed="false">
+<img src="assets/virtual-preview/02.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/02.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:15</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="03" aria-label="直播后台视频 03" aria-pressed="false">
+<img src="assets/virtual-preview/03.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/03.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="04" aria-label="直播后台视频 04" aria-pressed="false">
+<img src="assets/virtual-preview/04.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/04.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:08</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="05" aria-label="直播后台视频 05" aria-pressed="false">
+<img src="assets/virtual-preview/05.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/05.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:15</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="06" aria-label="直播后台视频 06" aria-pressed="false">
+<img src="assets/virtual-preview/06.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/06.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="07" aria-label="直播后台视频 07" aria-pressed="false">
+<img src="assets/virtual-preview/07.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/07.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:15</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="08" aria-label="直播后台视频 08" aria-pressed="false">
+<img src="assets/virtual-preview/08.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/08.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:15</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="09" aria-label="直播后台视频 09" aria-pressed="false">
+<img src="assets/virtual-preview/09.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/09.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="10" aria-label="直播后台视频 10" aria-pressed="false">
+<img src="assets/virtual-preview/10.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/10.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="11" aria-label="直播后台视频 11" aria-pressed="false">
+<img src="assets/virtual-preview/11.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/11.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="12" aria-label="直播后台视频 12" aria-pressed="false">
+<img src="assets/virtual-preview/12.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/12.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="13" aria-label="直播后台视频 13" aria-pressed="false">
+<img src="assets/virtual-preview/13.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/13.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="14" aria-label="直播后台视频 14" aria-pressed="false">
+<img src="assets/virtual-preview/14.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/14.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:08</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="15" aria-label="直播后台视频 15" aria-pressed="false">
+<img src="assets/virtual-preview/15.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/15.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="16" aria-label="直播后台视频 16" aria-pressed="false">
+<img src="assets/virtual-preview/16.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/16.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:30</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="17" aria-label="直播后台视频 17" aria-pressed="false">
+<img src="assets/virtual-preview/17.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/17.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="18" aria-label="直播后台视频 18" aria-pressed="false">
+<img src="assets/virtual-preview/18.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/18.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="19" aria-label="直播后台视频 19" aria-pressed="false">
+<img src="assets/virtual-preview/19.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/19.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:09</span></span>
+<span class="meter"></span></button></li>
+<li><button type="button" class="film char-card" data-slot="20" aria-label="直播后台视频 20" aria-pressed="false">
+<img src="assets/virtual-preview/20.jpg" loading="lazy" decoding="async" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/20.mp4" aria-hidden="true"></video>
+<span class="clip-bottom"><span class="film-state"></span><span class="time">0:10</span></span>
+<span class="meter"></span></button></li></ol></section>
+<section class="landing-section scenario" id="commerce" aria-labelledby="commerce-title">
+  <div class="scenario-copy">
+    <span class="scene-label">直播带货</span>
+    <h2 id="commerce-title">让顾客认得你的虚拟主播</h2>
+    <p>真人不用守场，零成本把情绪价值给满</p>
+    <ul>
+      <li>固定主播形象，每场都是同一张脸，粉丝认准你，真假分不出来。</li>
+      <li>预设后台读弹幕、打赏有回应，零成本陪聊、零成本接梗、零成本谢礼物，情绪价值给满。</li>
+      <li>粉丝分不出真假，粘性养起来，打赏、复购、私域自然跟上。</li>
+    </ul>
+  </div>
+  <div class="panel scenario-media showcase-media" style="aspect-ratio:9/16;width:min(100%,360px);border:0">
+    <img loading="lazy" decoding="async" src="assets/msp-scenes/4321.png" width="1152" height="2048" style="object-fit:contain" alt="夜间户外的主播与观众评论">
+  </div>
+</section>
+<section class="landing-section scenario scenario--flip" id="advertising" aria-labelledby="advertising-title">
+  <div class="scenario-copy">
+    <span class="scene-label">数字替身</span>
+    <h2 id="advertising-title">一键上播，<span>真人不用一直在。</span></h2>
+    <p>不用一直播，也能一直有直播。让真人主播从“盯场”里解放出来——该接电话接电话，该上洗手间上洗手间，直播间交给它，稳。</p>
+    <ul>
+      <li>闲时自动顶班：白天流量低谷、真人休息间隙，AI无缝接管，话术不断、互动不停，直播间永远“有人”。</li>
+      <li>应急一键切换：电话响了、外卖到了、临时离座，点一下，虚拟主播秒级上岗，画面不黑、声音不冷、粉丝不跑。</li>
+      <li>真人只做关键场：黄金时段真人出镜拉高转化，其余时间交给AI守场，人力成本降下来，直播时长拉上去。</li>
+    </ul>
+  </div>
+  <div class="panel scenario-media showcase-media" style="aspect-ratio:9/16;width:min(100%,360px);border:0">
+    <img loading="lazy" decoding="async" src="assets/msp-scenes/432.png" width="1152" height="2048" style="object-fit:contain" alt="阳光下的虚拟人物面部特写">
+  </div>
+</section>
+<section class="msp-steps"><h2>开始前的准备</h2><ol><li><span>01</span>选择待机视频</li><li><span>02</span>添加互动切片</li><li><span>03</span>设置提示词和礼物</li></ol></section><section class="landing-section scene-end" id="pricing"><div><span class="scene-label">MSP</span><h2>准备你的虚拟直播间</h2><p>用预制片段设置待机、提示词和礼物回应。</p><a href="msp-studio-virtual.html">进入虚拟工作台 →</a><a href="pricing.html?theme=virtual&amp;lang=zh">查看时长套餐 →</a></div><div id="faq"><span class="scene-label">常见问题</span><details><summary>点击「开始直播」会直接推流吗？</summary><p>不会。当前只在工作台本地播放视频。</p></details><details><summary>怎么让视频循环更自然？</summary><p>用同一主播、同一机位的预制视频，让每段都从同一画面开始并回到这个画面。</p></details><details><summary>怎样查看剩余时长？</summary><p>登录后在「我的账户」查看套餐和剩余时长。</p></details></div></section>
+</main>
+<footer class="msp-footer"><strong>MySoulPulse</strong><a href="pricing.html?theme=virtual&amp;lang=zh">定价</a><a href="login.html?theme=virtual">登录</a><a href="account.html?theme=virtual">我的账户</a></footer>
+<dialog id="dl" aria-labelledby="dl-title"><form method="dialog"><button class="btn" aria-label="关闭">✕</button></form>
+<h2 id="dl-title">桌面端下载</h2><h3>Windows 10 / 11 · x64</h3><p>安装包待发布，暂不可下载。</p><h3>macOS</h3><p>暂未提供客户端，请使用网页版。</p><p class="dl-note-p">桌面端与网页端使用同一个 MySoulPulse 账户；覆盖升级会保留你本机的角色素材和设置，具体迁移说明随版本发布。</p></dialog>
+<script>
+const modal=document.getElementById('dl');
+document.getElementById('download').onclick=()=>modal.showModal();
+modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()};
+try{sessionStorage.setItem('msp-theme','virtual')}catch{}
+</script>
+<script defer src="msp-nav.js"></script></body></html>

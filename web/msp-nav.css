@@ -1,0 +1,100 @@
+html[data-msp]{--brand-tone:#80c6ff;--bar-bg:#11151c;--on-tone:#091e34}
+html[data-msp=real]{--brand-tone:#ff82b5;--bar-bg:#141416;--on-tone:#320d1e}
+html[data-msp=roles]{--brand-tone:#a3e49e;--bar-bg:#0c1210;--on-tone:#0b2118}
+body #mspBar,body #mspBar *{box-sizing:border-box}
+body #mspBar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;position:sticky;top:0;z-index:10;background:var(--bar-bg);margin:0;max-width:none;width:100%;padding:12px clamp(16px,3vw,64px);height:auto;min-height:68px;border:0;border-bottom:1px solid #ffffff17;color:#ecf0f4;font:600 14px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+body #mspBar :is(nav,.msp-left,.msp-right){display:flex;flex-wrap:nowrap;align-items:center;gap:9px;position:static!important;transform:none!important;margin:0;padding:0;order:0}
+body #mspBar nav{gap:5px;justify-content:center}
+body #mspBar .msp-right{justify-content:flex-end}
+body #mspBar :is(a,button){display:inline-flex;justify-content:center;align-items:center;cursor:pointer;min-height:40px;min-width:0;flex:none;width:auto;height:auto;margin:0;padding:8px 13px;border:1px solid transparent;border-radius:11px;letter-spacing:0;white-space:nowrap;background:transparent;color:inherit;text-decoration:none;box-shadow:none;font:inherit}
+body #mspBar .brand{padding:0;border:none}
+body #mspBar .brand img{display:block;width:150px;height:39px;object-fit:contain;filter:none}
+html[data-msp=virtual] #mspBar .brand img{filter:hue-rotate(98deg) saturate(1.6)}
+body #mspBar :is(button,#account-entry,.globe){border-color:#ffffff25}
+body #mspBar .globe{padding:0;width:40px;border-radius:50%}
+body #mspBar svg{width:20px;height:20px}
+body #mspBar #mspPricing{padding-inline:5px}
+body #mspBar nav a{font-size:15px}
+body #mspBar :is(a,button):hover,body #mspBar [aria-current=page]{color:var(--brand-tone);background:color-mix(in srgb,var(--brand-tone) 12%,transparent)}
+body #mspBar #create-entry{color:var(--on-tone);background:var(--brand-tone);padding-inline:17px}
+body #mspBar #create-entry:hover{filter:brightness(1.06)}
+body #mspBar :focus-visible{outline:2px solid var(--brand-tone);outline-offset:2px}
+body #mspBar .brand:hover{background:none}
+#mspInfo{border:1px solid #ffffff27;border-radius:18px;background:var(--bar-bg);color:#f8fafc;width:min(94vw,450px);padding:0}
+#mspInfo section{padding:24px}#mspInfo::backdrop{background:#07080ae0}#mspInfo button{float:right;background:none;border:0;color:white;font:inherit;cursor:pointer}
+#mspInfo h2{margin:0 0 24px;font-size:21px}#mspInfo h3{margin:20px 0 5px;color:var(--brand-tone);font-size:16px}#mspInfo p{font-size:14px;margin:0;color:#bbc1ca}
+@media(max-width:1190px){
+ body #mspBar{grid-template-columns:auto 1fr;position:relative;padding:10px 18px;row-gap:7px}
+ body #mspBar nav{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:700px){
+ body #mspBar{padding:8px 12px;gap:6px}
+ body #mspBar :is(.msp-left,.msp-right){gap:6px}
+ body #mspBar .brand img{width:108px;height:31px}
+ body #mspBar :is(button,a),body #mspBar #create-entry{padding:6px 8px;font-size:13px;min-height:36px}
+ body #mspBar .globe{width:36px}
+ body #mspBar nav a{padding:6px 8px;font-size:13px}
+}
+@media(max-width:550px){
+ body #mspBar{grid-template-columns:1fr auto;padding:8px 10px}
+ body #mspBar .msp-left,body #mspBar .msp-right{display:contents}
+ body #mspBar .brand{grid-area:1/1;justify-self:start}
+ body #mspBar button{grid-area:1/1;justify-self:start;margin-left:118px}
+ body #mspBar .globe{grid-area:1/2;justify-self:end}
+ body #mspBar #account-entry{grid-area:1/2;justify-self:end;margin-right:42px}
+ body #mspBar nav{grid-area:2/1/3/3;justify-content:space-between;padding-right:42px;gap:1px}
+ body #mspBar #mspPricing{grid-area:2/2;justify-self:end;z-index:1}
+ body #mspBar #create-entry{display:none}
+ body #mspBar nav a{padding-inline:5px}
+ html:lang(en) body #mspBar nav a{font-size:12px;padding-inline:3px}
+}
+@media(max-width:390px){
+ body #mspBar .brand img{width:86px}
+ body #mspBar button{margin-left:93px}
+ body #mspBar nav a{padding-inline:3px;font-size:12px}
+ html:lang(en) body #mspBar nav a{font-size:11px;padding-inline:1px}
+ body #mspBar :is(button,#mspPricing,#account-entry){font-size:12px;padding-inline:5px}
+}
+@media(max-width:355px){
+ body #mspBar .brand img{width:75px}
+ body #mspBar button{margin-left:79px}
+ body #mspBar nav{padding-right:38px}
+ html:lang(en) body #mspBar nav a{font-size:10px}
+}
+html[data-msp] body:has(.auth-wrap,.acc-wrap){--accent:var(--brand-tone);--pink:var(--brand-tone);--accent-ink:var(--on-tone);background:var(--bar-bg);min-height:100vh;color:#f4f6f8}
+body .auth-wrap{max-width:460px;margin:clamp(22px,7vh,75px) auto 0;padding:0 15px}
+body :is(.auth-card,.acc-card){background:color-mix(in srgb,var(--bar-bg) 96%,white);border:1px solid #ffffff1a;border-radius:20px;box-shadow:0 16px 48px #0001}
+body .auth-card{padding:clamp(18px,4vw,32px)}
+body .auth-card h1,body .acc-head h1{font-size:26px;font-weight:670;letter-spacing:-.02em}
+body .auth-card .field{display:grid;gap:6px;margin-top:17px;min-width:0}
+body .auth-card .row-btn{display:flex;align-items:center;gap:8px}
+body .auth-card .row-btn .field{flex:1}
+body .auth-card input{background:var(--bar-bg);color:white;padding:12px;font-size:15px;min-width:0}
+body .auth-card input:focus{outline:1px solid var(--brand-tone)}
+body .auth-card :is(button,.btn){font-size:14px;border-radius:11px;min-height:43px}
+body .auth-card .btn-primary{background:var(--brand-tone);color:var(--on-tone);width:100%;box-shadow:none;border:0}
+body .auth-card :is(.on,a,.btn-code),body .acc-wrap .acc-big,body:has(.auth-wrap,.acc-wrap) .footer a{color:var(--brand-tone)}
+body .auth-card .btn-code{white-space:nowrap;padding-inline:10px}
+body .auth-msg.err{color:#ffaba4}body .auth-msg.ok{color:var(--brand-tone)}
+body .auth-msg:empty{display:none}body>.auth-msg{text-align:center}
+body .acc-wrap li{overflow-wrap:anywhere}
+body:has(.auth-wrap,.acc-wrap) .footer{text-align:center;display:block;padding:18px;margin:20px auto;border:0}
+body [hidden]{display:none!important}
+@media(max-width:1190px){
+ body #mspBar.msp-bar nav{order:0;justify-content:center;margin:0}
+}
+@media(max-width:550px){
+ body #mspBar.msp-bar nav{padding:0 42px 0 0;gap:1px;justify-content:space-between}
+ html:lang(en) body #mspBar.msp-bar nav{padding-right:55px}
+ body #mspBar.msp-bar .brand{justify-content:flex-start}
+}
+@media(max-width:355px){
+ html:lang(en) body #mspBar.msp-bar nav{padding-right:49px}
+ html:lang(en) body #mspBar.msp-bar button{font-size:11px}
+}
+
+body #mspBar.msp-bar .brand,body #mspBar.msp-bar .globe{padding:0}
+@media(max-width:550px){
+ body #mspBar.msp-bar .brand{width:auto}
+ body #mspBar.msp-bar nav a{min-height:34px}
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- MySoulPulse 账户页 · 本地测试模式（账户模块 127.0.0.1:8797）。MSP-T0-1223-S5 · 2026-12-24 -->
+<html lang="zh-CN" data-theme="virtual">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的账户 · MySoulPulse</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+/* 主题预选（与 index 同机制，12-24 顶栏终版）：?theme= > 会话记忆 > 默认 virtual */
+(function(){try{var t=new URLSearchParams(location.search).get("theme")||sessionStorage.getItem("msp-theme");if(t==="real"||t==="virtual")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<style>
+.acc-wrap { max-width: 720px; margin: 36px auto 0; padding: 0 20px; }
+.acc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.acc-head h1 { font-size: 22px; margin: 0; }
+.acc-note { margin: 10px 0 0; }
+.acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.acc-card { padding: 20px 22px; }
+.acc-card h2 { font-size: 15px; margin: 0 0 10px; color: var(--ink-2); }
+.acc-big { font-size: 30px; font-weight: 750; margin: 0; }
+.acc-sub { margin: 6px 0 0; font-size: 13px; }
+.acc-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.acc-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.badge-paid { color: #1d8a4e; font-weight: 650; }
+.badge-pending { color: #b7791f; font-weight: 650; }
+.badge-failed { color: #c0392b; font-weight: 650; }
+.acc-card.full { grid-column: 1 / -1; }
+details.devbox { margin-top: 18px; padding: 14px 18px; border: 1px dashed var(--line); border-radius: 12px; }
+details.devbox summary { font-weight: 650; font-size: 14px; cursor: pointer; }
+.devbox .plans { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.devbox pre { background: rgba(0,0,0,.05); padding: 10px; border-radius: 8px; font-size: 12px; overflow: auto; max-height: 220px; }
+@media (max-width: 640px) { .acc-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css"></head>
+<body>
+<header></header>
+<p id="msg" class="auth-msg" role="status"></p><main class="acc-wrap" id="main" hidden>
+  <div class="acc-head">
+    <h1>我的账户</h1>
+    <button class="btn btn-ghost btn-sm" type="button" id="logout">退出登录</button>
+  </div>
+  <p class="muted acc-note" id="cross-note"></p>
+
+  <div class="acc-grid">
+    <section class="card acc-card">
+      <h2>30 天套餐额度（订阅账）</h2>
+      <p class="acc-big" id="sub-hours">0 小时</p>
+      <p class="acc-sub muted" id="sub-expire">—</p>
+    </section>
+    <section class="card acc-card">
+      <h2>加油包额度（永久账，不过期）</h2>
+      <p class="acc-big" id="boost-hours">0 小时</p>
+      <ul class="acc-list" id="boost-entries"></ul>
+    </section>
+    <section class="card acc-card full">
+      <h2>账户信息</h2>
+      <ul class="acc-list">
+        <li><span>登录账号（脱敏）</span><b id="acc-masked">—</b></li>
+        <li><span>注册时间</span><span id="acc-created">—</span></li>
+      </ul>
+      <h2 style="margin-top:16px">订单记录</h2>
+      <ul class="acc-list" id="orders"><li>暂无订单</li></ul>
+    </section>
+  </div>
+
+  <details class="devbox">
+    <summary>开发测试区 · 模拟下单/支付/回调（仅本地测试，非正式购买入口）</summary>
+    <div class="plans" id="plans"></div>
+    <p class="hint">流程：下单（服务端绑定当前登录账户）→ 模拟收银（成功/失败）→ 触发支付回调 → 刷新看分账。重复回调不会重复入账。</p>
+    <pre id="devlog" hidden></pre>
+  </details>
+</main>
+
+<footer class="footer"><p class="muted">你的实时直播分身。 <a href="index.html">回首页</a></p></footer>
+
+<script>
+const API = 'http://127.0.0.1:8797';
+const $ = id => document.getElementById(id);
+const dev = (t) => { const p = $('devlog'); p.hidden = false; p.textContent = t + '\n' + p.textContent.slice(0, 4000); };
+
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, Object.assign({ credentials: 'include', headers: { 'Content-Type': 'application/json' } }, opts));
+  let j = {}; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function load(){window.MSPNav.refresh()}
+let PLANS = [];
+async function initDev() {
+  const r = await api('/api/plans'); if (!r.j.plans) return;
+  PLANS = r.j.plans;
+  $('plans').innerHTML = PLANS.map(p => `<button class="btn btn-outline btn-sm" data-plan="${p.id}">${esc(p.label)} ¥${p.amount}</button>`).join('');
+  $('plans').onclick = async ev => {
+    const pid = ev.target.dataset?.plan; if (!pid) return;
+    const o = await api('/api/orders', { method: 'POST', body: JSON.stringify({ plan_id: pid }) });
+    dev(`下单 ${pid}: ${o.j.dedup ? '去重复用待付单' : '新单'} ${o.j.order?.id}`);
+    if (!o.j.order) return;
+    const payId = o.j.order.id;
+    const pay = await api('/api/mock/pay', { method: 'POST', body: JSON.stringify({ order_id: payId, result: 'success' }) });
+    dev(`模拟收银(${pay.j.status}): ${pay.j.pay_id}`);
+    // 回调不带买家会话=支付方视角；只传 pay_id
+    const n = await fetch(API + '/api/mock/notify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pay_id: pay.j.pay_id }) }).then(x => x.json());
+    dev(`回调结果: granted=${n.granted} ${n.reason || ''}`);
+    load();
+  };
+}
+
+  document.querySelector('.devbox').addEventListener('toggle',function(){if(this.open&&!PLANS.length)initDev().catch(()=>dev("—"))})
+  </script><script defer src="msp-account.js"></script><script defer src="msp-nav.js"></script></body></html>

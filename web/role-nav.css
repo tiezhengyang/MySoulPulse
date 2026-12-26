@@ -1,0 +1,37 @@
+@media(max-width:1190px){
+body header.topbar,body>header:has(+main){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body header nav.topnav,body>header nav{position:static!important;transform:none!important;order:5;flex:1 0 100%;justify-content:center;display:flex;gap:4px;margin:0 auto;flex-wrap:wrap}
+body header nav.topnav a,body>header nav a{padding:7px 10px;font-size:14px;white-space:nowrap}
+}
+@media(max-width:530px){
+body header nav.topnav a,body>header nav a{padding:7px 4px;font-size:13px;min-height:34px}
+html:lang(en) body header nav a,html:lang(en) body header nav.topnav a{font-size:12px;padding-inline:3px}
+body header.topbar{padding-inline:12px}
+}
+.msp-shelf{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0}
+.msp-shelf img{width:54px;height:62px;object-fit:cover;border-radius:10px}
+.msp-shelf small{flex:1 0 150px}
+#roleSelect{max-width:min(610px,94vw);width:100%;color:#fff;background:#1b1a24;border:1px solid #ffffff23;border-radius:20px}
+#roleSelect .items{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:20px 0}
+#roleSelect img{width:100%;max-height:220px;object-fit:cover;display:block;border-radius:8px;margin-bottom:8px}
+#roleSelect button{overflow-wrap:anywhere;white-space:normal}
+#roleSelect a{text-decoration:underline}
+#standbyRole{display:block;border-radius:12px;margin:0 auto 18px;object-fit:contain;max-width:min(100%,360px);max-height:45vh}
+#empty:has(#standbyRole)>svg{display:none}
+@media(max-width:530px){
+body .topbar:has(#account-entry) .topbar-right{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:4px}
+body .topbar:has(#account-entry) .topbar-right :is(a,button){font-size:12px;white-space:nowrap;padding-inline:8px;min-width:0}
+body .topbar:has(#account-entry) .brand-group button{font-size:12px;padding-inline:12px}
+}
+
+/* Same palette and source logo treatment as the virtual introduction. */
+:root[data-theme="virtual"]{
+ --tone:#80c6ff;--soft:#7dc1ff16;--pink:#80c6ff;--pink-strong:#76beff;
+ --pink-wash:#7dc1ff16;--accent-ink:#091e34;--accent-line:#7bc4ff77;--accent-glow:#7bc4ff30;
+ --bg:#11151c;background:#11151c
+}
+html[data-theme="virtual"] header img[src$="logo-horizontal-mintgreen.png"]{filter:hue-rotate(98deg) saturate(1.6)}
+html[data-theme="virtual"] header{background:rgb(17 21 28 / 97%)}
+html[data-theme="virtual"] .layout .panel{background:#19202b;border-color:#2e3a49}
+html[data-theme="virtual"] .stage{background:radial-gradient(ellipse at center,#448ad420,transparent 73%),#0e131b;border-color:#2b3545}
+html[data-theme="virtual"] .primary{color:#091e34}

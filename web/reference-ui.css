@@ -1,0 +1,41 @@
+.ref-tabs{margin-bottom:20px}
+.ref-tabs button{font-size:14px}
+.ref-notice{margin:15px 0}
+#refResults{scroll-margin-top:94px}
+.ref-search select,.ref-search input{max-width:min(100%,270px)}
+.ref-search select{background:#17241d}
+.ref-grid-0{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ref-grid-4{grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr))}
+.ref-0>button:first-child img{aspect-ratio:3/2;background:#101a15}
+.ref-3>button:first-child img{aspect-ratio:4/5;object-fit:cover;object-position:center 26%}
+.ref-link{padding:15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);overflow-wrap:anywhere}
+.ref-link small{display:block;margin-bottom:7px;color:#a3e49e}
+.ref-link strong{font-weight:500}
+.slot .select img[src^="assets/refs/"],.preset img[src^="assets/refs/"]{object-fit:contain;background:#101c16}
+
+
+.ref-grid-0 .tile .caption{font-size:16px}
+@media(max-width:710px){.ref-tabs button{padding:7px;font-size:12px}.ref-search{max-width:100%}.ref-search input{width:100%;max-width:none}.ref-search select{flex:1 1 110px;padding:9px 6px}.ref-grid-0{grid-template-columns:1fr}.ref-grid-4{grid-template-columns:1fr}}
+
+.ref-0>button:first-child img{object-fit:contain;object-position:center}
+.ref-0>button:hover img{transform:none}
+.preset button{overflow-wrap:anywhere}
+@media(min-width:711px){
+ .ref-search{flex:1 1 430px;min-width:0}
+ .ref-search input{flex:1.4 1 175px}
+ .ref-search select{flex:1 1 110px;max-width:190px}
+}
+@media(min-width:1660px){
+ #refResults .ref-grid-0{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #refResults .ref-0>button:first-child img{aspect-ratio:4/3}
+}
+/* Card geometry only. Dialog, crop and generation keep native image data. */
+#refResults .ref-grid-0 .ref-0>button:first-child img{aspect-ratio:3/2;width:100%;height:auto;object-fit:cover;object-position:center}
+#refResults .ref-grid-0 .caption{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#refResults .ref-grid-0 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choices .choice:first-child .sample img{object-fit:cover;object-position:center}
+
+#refResults .portrait-sheet{display:block;aspect-ratio:3/2;width:100%;position:relative;overflow:hidden}
+#refResults .ref-grid-0 .ref-0>button:first-child .portrait-sheet img{object-position:top center}
+#refResults .ref-grid-0 .ref-0>button:first-child .portrait-sheet img+img{position:absolute;top:50%;left:0;aspect-ratio:auto;transform:translateY(calc(-1 * var(--split)));clip-path:inset(var(--split) 0 0)}
+.choices .choice:first-child .sample img[src*="/t1500"]{object-position:center top}

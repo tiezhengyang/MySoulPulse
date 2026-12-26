@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- MySoulPulse 注册页 · 本地测试模式（账户模块 127.0.0.1:8797）。MSP-T0-1223-S5 · 2026-12-24 -->
+<html lang="zh-CN" data-theme="virtual">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注册 · MySoulPulse</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+/* 主题预选（与 index 同机制，12-24 顶栏终版）：?theme= > 会话记忆 > 默认 virtual */
+(function(){try{var t=new URLSearchParams(location.search).get("theme")||sessionStorage.getItem("msp-theme");if(t==="real"||t==="virtual")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<style>
+.auth-wrap { max-width: 420px; margin: 48px auto 0; padding: 0 20px; }
+.auth-card { padding: 28px 26px 30px; }
+.auth-card h1 { font-size: 22px; margin: 0 0 4px; }
+.auth-card .muted { margin: 0; }
+.auth-card input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; box-sizing: border-box; }
+.row-btn { display: flex; gap: 10px; align-items: flex-end; }
+.row-btn .field { flex: 1; }
+.btn-code { white-space: nowrap; padding: 10px 14px !important; }
+.auth-msg { margin-top: 14px; min-height: 20px; font-size: 14px; }
+.auth-msg.err { color: #c0392b; }
+.auth-msg.ok { color: #1d8a4e; }
+.auth-alt { margin-top: 16px; font-size: 14px; text-align: center; }
+.auth-alt a { color: var(--accent); font-weight: 600; text-decoration: none; }
+</style>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css"></head>
+<body>
+<header></header>
+<main class="auth-wrap">
+  <section class="card auth-card">
+    <h1>注册</h1>
+    <p class="muted">本地测试模式 · 仅回环地址可用 · 请使用虚构资料，请勿填写真实个人资料</p>
+    <form id="f">
+      <div class="field">
+        <label for="account">邮箱或手机号</label>
+        <input id="account" type="text" autocomplete="username" placeholder="you@example.com 或 11 位手机号" required>
+      </div>
+      <div class="field">
+        <label for="code">验证码</label>
+        <div class="row-btn">
+          <div class="field" style="margin-top:0"><input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></div>
+          <button class="btn btn-outline btn-sm btn-code" type="button" id="send-code">获取验证码</button>
+        </div>
+        <p class="hint" id="code-hint"></p>
+      </div>
+      <div class="field">
+        <label for="password">设置密码（至少 8 位）</label>
+        <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="field">
+        <label for="password2">确认密码</label>
+        <input id="password2" type="password" autocomplete="new-password" required>
+      </div>
+      <div class="field"><button class="btn btn-primary btn-block" type="submit">注册并登录</button></div>
+      <p class="auth-msg" id="msg" role="status"></p>
+    </form>
+    <p class="auth-alt">已有账户？<a href="login.html">登录</a></p>
+  </section>
+</main>
+
+<footer class="footer"><p class="muted">你的实时直播分身。 <a href="index.html">回首页</a></p></footer>
+
+<script defer src="msp-account.js"></script><script defer src="msp-nav.js"></script></body></html>
