@@ -53,9 +53,9 @@ function virtualDesk(){
  const seconds=n=>n?t(n+' 秒',n+'s'):t('关闭','Off')
  const opts=(arr)=>arr.map(n=>[n,seconds(n)])
  const guide={
-  idle:t('至少上传一条。随机轮播时，有多条就不连续重复。','Add at least one loop. Shuffle avoids consecutive repeats.'),
+  idle:t('至少上传一条。自动切换有多条素材时，不会连续重复同一条。','Add at least one loop. Automatic switching never repeats the same clip back to back when others are ready.'),
   prompt:t('中英文逗号分隔，优先匹配最长的关键词。','Separate keywords with commas. The longest matching phrase wins.'),
-  gift:t('礼物优先于弹幕，价值高的先播，同价按收到顺序。勾选插播可立即切出待机、暖场或弹幕。','Gifts outrank chat. Higher values go first, ties keep arrival order. Instant gifts can interrupt idle, warm-ups and chat.'),
+  gift:t('礼物优先于弹幕，价值高的先播，同价按收到顺序。勾选插播将在当前片段完整播完后第一个播出，不打断正在播放的内容。','Gifts outrank chat. Higher values go first, ties keep arrival order. Instant gifts play first right after the current clip ends in full, never mid-play.'),
   warm:t('无人互动达到设定时间后，下一次待机片段结束时自动暖场。','After a quiet interval, a warm-up starts at the next idle boundary.')
  }
  main.classList.add('deck','director')
@@ -112,7 +112,7 @@ function virtualDesk(){
   <div class="tabrow">${kinds.map(k=>'<button data-panel="'+k+'">'+labels[k]+' <span id="num-'+k+'"></span></button>').join('')}</div>
   <div class="pair hints"><span id="guide"></span><small>${t('首尾帧检测仅作提醒，建议上传同一机位的视频。','Loop checks are estimates. Match the camera framing across clips.')}</small></div>
   ${kinds.map(k=>'<div class="clipgrid" id="'+({gift:'clips',idle:'baseClips',prompt:'prompts',warm:'warms'})[k]+'" data-group="'+k+'"></div>').join('')}
- </section></div>`
+ </section></div>${shared?'':'<footer><a href="msp-licenses.html" target="_blank" rel="noopener">'+t('许可与源码','Licenses and source')+'</a><span>'+t('联系方式：','Contact: ')+'15994756500</span><span>Copyright © 星造娱乐传媒（深圳）有限公司</span><a href="msp-terms.html?lang='+t('zh','en')+'">'+t('企业服务条款','Enterprise Terms')+'</a></footer>'}`
  const clean=s=>s.trim().normalize('NFKC').toLowerCase()
  const note=s=>$('log').textContent=s, info=s=>$('packageNote').textContent=s
  const output=$('output'),players=[...output.querySelectorAll('video')]
@@ -169,6 +169,7 @@ function virtualDesk(){
    r.el.classList.toggle('selected',running&&r===current)
    for(const el of r.inputs)el.disabled=restoring||!!r.busy
    r.cue.disabled=!running||!ready(r)
+   r.gen.disabled=restoring
    r.remove.hidden=!r.url
   }
  }
@@ -217,8 +218,10 @@ function virtualDesk(){
  function next(){
   if(manual)return ready(current)?current:available('idle')[0]
   if(ready(current)&&turns<current.loops)return current
-  const q=queue.find(e=>ready(e.r))
-  if(q)return q.r
+  const cued=queue.filter(e=>ready(e.r))
+  const alt=cued.find(e=>e.r!==current)
+  if(alt)return alt.r
+  if(cued.length&&!available('idle').length)return cued[0].r
   const gap=Number($('interval').value)*1000
   if(current?.kind==='idle'&&gap&&elapsed()-quiet>=gap&&available('warm').length){
    if(!ready(warmPlan))warmPlan=randomFrom('warm',lastWarm)
@@ -277,7 +280,9 @@ function virtualDesk(){
   const r=next()
   if(!r){stop();return}
   if(manual||current===r&&turns<r.loops){play(r,null,true);return}
-  const event=queue[0]?.r===r?queue.shift():null
+  let event=null
+  const at=queue.findIndex(e=>e.r===r)
+  if(at>=0)event=queue.splice(at,1)[0]
   play(r,event)
  }
  function play(r,entry=null,replay=false){
@@ -354,18 +359,21 @@ function virtualDesk(){
   }
   const entry={r,count:amount,at:now}
   quiet=elapsed()
-  if(gift&&r.instant&&!manual&&!paused&&current?.kind!=='gift'){
-   play(r,entry);note(t('礼物插播 · ','Instant gift · ')+r.key);return
-  }
-  const score=x=>x.kind==='gift'?1+x.value:0
-  const pos=queue.findIndex(e=>score(e.r)<score(r))
+  const instant=gift&&r.instant
   let displaced=false
   if(queue.length>=40){
-   if(pos<0)return note(t('队列已满，请稍候。','Queue full. Try later.'))
+   if(!instant)return note(t('队列已满，请稍候。','Queue full. Try later.'))
    queue.pop();displaced=true
   }
-  if(pos<0)queue.push(entry);else queue.splice(pos,0,entry)
-  note((displaced?t('已替换末位回应 · ','Replaced last cue · '):t('已排队 · ','Queued · '))+r.name)
+  if(instant){
+   queue.unshift(entry)
+   note((displaced?t('已替换末位回应 · ','Replaced last cue · '):t('本片段播完立即播出 · ','Plays first when this clip ends · '))+r.key)
+  }else{
+   const score=x=>x.kind==='gift'?1+x.value:0
+   const pos=queue.findIndex(e=>score(e.r)<score(r))
+   if(pos<0)queue.push(entry);else queue.splice(pos,0,entry)
+   note((displaced?t('已替换末位回应 · ','Replaced last cue · '):t('已排队 · ','Queued · '))+r.name)
+  }
   controls();preload()
  }
  function receive(kind,text,amount=1,external=false){
@@ -493,11 +501,13 @@ function virtualDesk(){
    else el.value=r[k]
   }
  }
- for(const r of items){
+ let nextSlot=items.length
+const addCards=new Map()
+function mount(r){
   const k=r.kind,isGift=k==='gift',trigger=isGift||k==='prompt'
   const a=r.el=document.createElement('article')
   a.dataset.kind=k;a.dataset.slot=r.i
-  a.innerHTML=`<div class="pair"><b></b><button class="cue">${t('插播','Cut in')}</button></div>
+  a.innerHTML=`<div class="pair"><b></b><button class="gen">${t('视频生成','Generate')}</button><button class="cue">${t('插播','Cut in')}</button></div>
    <label class="media"><img alt="" hidden><span>${t('＋ 上传视频','＋ Add clip')}</span><input type="file" accept="${accept}"></label>
    <div class="fileState"><small role="status"></small><button class="drop" hidden>${t('移除','Remove')}</button></div>
    <small class="check"></small>
@@ -506,8 +516,10 @@ function virtualDesk(){
    ${isGift?'<div class="valueRow"><label>'+t('礼物价值','Gift value')+'<input type="number" data-key="value" min="0" max="999999" step="1"></label><label><input type="checkbox" data-key="instant">'+t('插播','Instant')+'</label></div>':''}
    ${k!=='idle'?'<label class="repeat">'+t('播放次数','Plays')+'<select data-key="loops">'+[1,2,3,4,5].map(n=>'<option>'+n+'</option>').join('')+'</select></label>':''}`
   const el=q=>a.querySelector(q)
-  Object.assign(r,{thumb:el('img'),caption:el('.media span'),title:el('b'),file:el('[type=file]'),status:el('.fileState small'),check:el('.check'),remove:el('.drop'),cue:el('.cue'),inputs:a.querySelectorAll('input,select,.drop')})
-  main.querySelector('[data-group="'+k+'"]').append(a)
+  Object.assign(r,{thumb:el('img'),caption:el('.media span'),title:el('b'),file:el('[type=file]'),status:el('.fileState small'),check:el('.check'),remove:el('.drop'),cue:el('.cue'),gen:el('.gen'),inputs:a.querySelectorAll('input,select,.drop')})
+  const grid=main.querySelector('[data-group="'+k+'"]')
+  const plus=addCards.get(k)
+  plus?grid.insertBefore(a,plus):grid.append(a)
   sync(r)
   for(const input of a.querySelectorAll('[data-key]')){
    const key=input.dataset.key
@@ -520,7 +532,165 @@ function virtualDesk(){
   r.file.onchange=()=>{const f=r.file.files[0];r.file.value='';upload(r,f)}
   r.cue.onclick=()=>cut(r)
   r.remove.onclick=()=>{if(!restoring&&!r.busy){release(r);dirty();refresh()}}
+  r.gen.onclick=()=>openGen(r)
  }
+ for(const r of items)mount(r)
+ for(const k of kinds){
+  const plus=document.createElement('article')
+  plus.className='add-card'
+  plus.innerHTML=`<div class="pair"><b>${t('新增','Add')}</b></div><button class="media" type="button" aria-label="${t('新增一条'+labels[k],'Add one '+labels[k])}">＋</button>`
+  plus.querySelector('button').onclick=()=>addItem(k)
+  main.querySelector('[data-group="'+k+'"]').append(plus)
+  addCards.set(k,plus)
+ }
+ function addItem(kind){
+  const prefix={idle:t('待机 ','Idle '),prompt:t('弹幕回应 ','Cue '),gift:t('礼物 ','Gift '),warm:t('暖场 ','Warm-up ')}[kind]
+  const r=newClip(kind,prefix+(group(kind).length+1))
+  r.i=nextSlot++
+  items.push(r)
+  mount(r)
+  dirty();refresh()
+  note(t('已新增空白卡片 · ','Added empty card · ')+r.name)
+  r.el.querySelector('[data-key="name"]').focus()
+  return r
+ }
+ // Video generation: a local helper (msp-gen.mjs) writes the script and storyboard. Keys and billing stay off this page.
+ const genDialog=document.createElement('dialog')
+ genDialog.id='genDialog'
+ genDialog.style.cssText='border:1px solid #293849;border-radius:14px;background:#101925;color:#f2f3f6;padding:18px;width:min(92vw,560px)'
+ genDialog.innerHTML=`<form method="dialog">
+  <div class="pair"><b id="gen-title"></b><button value="close" aria-label="${t('关闭','Close')}">✕</button></div>
+  <label>${t('想要什么样的视频','What kind of video do you want?')}<textarea id="gen-input" rows="3" maxlength="2000"></textarea></label>
+  <p><small>${t('开头和结尾用同一张图，中间可以变，播完能接着循环。时长不限。','The video starts and ends on the same picture, so it can loop. Only the middle changes. Any length.')}</small></p>
+  <div class="field"><button id="gen-optimize" type="button">${t('一键优化脚本','Optimize script')}</button></div>
+  <label>${t('改好的脚本','Rewritten script')}<textarea id="gen-script" rows="5"></textarea></label>
+  <label id="gen-hostRow">${t('生成所用主播','Host for generation')}<select id="gen-host">
+   <option value="11">${t('小满','Xiaoman')}</option><option value="12">${t('阿棠','Atang')}</option><option value="13">${t('星野','Xingye')}</option><option value="14">${t('洛可','Luoke')}</option><option value="15">${t('晚风','Wanfeng')}</option>
+   <option value="16">${t('米茶','Micha')}</option><option value="17">${t('温言','Wenyan')}</option><option value="18">${t('澄川','Chengchuan')}</option><option value="19">${t('苏芮','Surui')}</option><option value="20">${t('白露','Bailu')}</option>
+  </select></label>
+  <div class="field"><button id="gen-direct" class="primary" type="button">${t('直接生成','Generate directly')}</button></div>
+  <div class="field"><button id="gen-upload" type="button">${t('上传到这张卡片','Upload to this card')}</button><input id="gen-file" type="file" accept="${accept}" hidden></div>
+  <small id="gen-status" role="status"></small>
+ </form>`
+ main.append(genDialog)
+ const GEN_API='http://127.0.0.1:8916/msp-gen'
+ let genTarget=null,genBusy=false
+ function openGen(r){
+  if(genBusy&&genTarget!==r){
+   genDialog.showModal()
+   return
+  }
+  if(genTarget!==r){$('gen-input').value='';$('gen-script').value='';$('gen-host').dataset.changed=''}
+  genTarget=r
+  $('gen-title').textContent=labels[r.kind]+' · '+(r.name||t('未命名','Untitled'))
+  $('gen-status').textContent=t('填写描述后可直接生成视频，也可以先一键优化。生成的视频会保存到这张卡片。','Write a description to generate a video directly, or optimize it first. The video will be saved to this card.')
+  genDialog.showModal()
+  $('gen-input').focus()
+ }
+ async function genCall(mode){
+  if(genBusy)return null
+  const text=$('gen-input').value.trim()
+  if(!text){$('gen-status').textContent=t('请先写一句视频描述。','Write a short description first.');return null}
+  genBusy=true
+  $('gen-optimize').disabled=$('gen-direct').disabled=true
+  $('gen-status').textContent=t('正在生成…','Working…')
+  try{
+   const res=await fetch(GEN_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,text,lang:en?'en':'zh',script:''})})
+   const data=await res.json().catch(()=>({}))
+   if(!res.ok||!data.ok)throw Error(data.error||'HTTP '+res.status)
+   return data.text
+  }catch(e){
+   const msg=String(e&&e.message||e)
+   $('gen-status').textContent=t('生成失败：','Generation failed: ')+(/fetch failed|Failed to fetch/i.test(msg)?t('本机生成服务未启动，请在项目目录运行 node msp-gen.mjs。','the local helper is not running. Start it with node msp-gen.mjs in the project folder.'):msg)
+   return null
+  }finally{
+   genBusy=false
+   $('gen-optimize').disabled=$('gen-direct').disabled=restoring
+  }
+ }
+ $('gen-optimize').onclick=async()=>{const out=await genCall('script');if(out){$('gen-script').value=out;$('gen-status').textContent=t('脚本已优化，可直接生成视频。','Script optimized. Generate a storyboard next.')}}
+ let genPending=null
+ $('gen-host').onchange=()=>{$('gen-host').dataset.changed='1'}
+ $('gen-direct').onclick=async()=>{
+  if(genBusy||!genTarget)return
+  const r=genTarget,status=$('gen-status')
+  const description=$('gen-input').value.trim()
+  if(!description){status.textContent=t('请先写一句视频描述。','Write a short description first.');return}
+  if(r.busy||restoring){status.textContent=t('这张卡片正在处理，请稍候。','This card is busy. Please wait.');return}
+  if(window.MSPBilling&&!window.MSPBilling.canUse()){
+   status.textContent=t('积分已用完，请购买加油包或升级套餐。','Credits are used up. Buy a booster or upgrade your plan.')
+   genDialog.close();window.MSPBilling.remind();return
+  }
+  genBusy=true
+  const locked=['gen-optimize','gen-direct','gen-upload','gen-host','gen-input','gen-script']
+  for(const id of locked)$(id).disabled=true
+  try{
+   if(genPending&&genPending.r!==r)throw Error(t('另一张卡片仍有生成任务，请返回该卡片查看。','Another card still has a generation task. Return to that card.'))
+   if(!genPending){
+    status.textContent=t('正在准备生成…','Preparing to generate…')
+    const lib=await fetch('/msp/roles/library',{credentials:'same-origin',cache:'no-store'})
+    if(!lib.ok)throw Error(t('暂时无法连接生成服务。','Generation service is unavailable.'))
+    const info=await lib.json()
+    if(!info.enabled)throw Error(t('当前本地环境未开启视频生成，本次未提交生成任务。','Video generation is not enabled in this local environment. No task was submitted.'))
+    if(!info.signed)throw Error(t('请先登录，再直接生成视频。','Please sign in before generating a video.'))
+    const src=r.poster&&$('gen-host').dataset.changed!=='1'?r.poster:'assets/virtual-preview/'+$('gen-host').value+'.jpg'
+    const img=new Image();img.src=src;await img.decode()
+    const c=document.createElement('canvas')
+    const scale=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight))
+    c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale))
+    const ctx=c.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
+    const image=c.toDataURL('image/jpeg',.9)
+    const prompt=($('gen-script').value.trim()||description)+String.fromCharCode(10)+(en?
+      'The first and last frames must be exactly the same portrait. Only the middle may change.':
+      '视频首帧与尾帧必须是完全相同的一张人物图，只允许中间段变化。')
+    if(prompt.length>2800)throw Error(t('描述过长，请缩短后再生成。','The description is too long. Shorten it and try again.'))
+    const deck=decks[index]
+    r.busy=true;refresh()
+    const res=await fetch('/msp/roles/generate',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MSP-Scope':info.scope},
+     body:JSON.stringify({kind:'video',name:r.name,prompt,ratio:'9:16',seconds:15,images:[image],request:crypto.randomUUID(),confirm:true})})
+    const data=await res.json().catch(()=>({}))
+    if(!res.ok||!data.id)throw Error(res.status===401||res.status===403?t('无法生成，请检查登录状态。','Cannot generate. Check your sign-in status.'):t('生成任务未能提交，请稍后检查状态。','The generation task could not be submitted.'))
+    genPending={r,id:data.id,scope:info.scope,deck}
+   }
+   const pending=genPending
+   r.busy=true;refresh()
+   status.textContent=t('正在生成视频，完成后会自动保存到这张卡片。','Generating video. It will be saved to this card when ready.')
+   let job=null
+   for(let n=0;n<120;n++){
+    await new Promise(resolve=>setTimeout(resolve,3000))
+    const res=await fetch('/msp/roles/job/'+encodeURIComponent(pending.id),{credentials:'same-origin',headers:{'X-MSP-Scope':pending.scope},cache:'no-store'})
+    if(!res.ok)throw Error(t('暂时无法读取生成状态，再次点击可继续查询。','Cannot read generation status. Click again to check again.'))
+    job=await res.json()
+    if(job.state==='ready')break
+    if(job.state==='failed'){genPending=null;throw Error(t('视频生成失败，原有视频已保留。','Video generation failed. Existing video kept.'))}
+    if(job.state==='unknown')throw Error(t('生成状态未知，请稍后再次查询。','Generation status is unknown. Check again later.'))
+   }
+   if(!job||job.state!=='ready')throw Error(t('视频仍在生成，再次点击可继续查询。','Video is still generating. Click again to check again.'))
+   const res=await fetch('/msp/roles/asset/'+encodeURIComponent(job.item),{credentials:'same-origin'})
+   if(!res.ok)throw Error(t('暂时无法读取生成的视频，请重试。','Cannot retrieve the generated video. Please retry.'))
+   const blob=await res.blob()
+   const file=new File([blob],(r.name||'video')+'.mp4',{type:blob.type||'video/mp4'})
+   const asset=await inspect(file)
+   r.busy=false
+   if(decks[index]===pending.deck){attach(r,asset);dirty()}
+   else{
+    const row=pending.deck.rows[items.indexOf(r)]
+    if(row){row.asset=asset;pending.deck.dirty=true}
+    else throw Error(t('找不到原来的卡片。','The original card could not be found.'))
+   }
+   genPending=null
+   status.textContent=t('视频已生成，并保存到这张卡片。','Video generated and saved to this card.')
+   note(t('已生成 · ','Added · ')+r.name)
+   if(genDialog.open)genDialog.close()
+  }catch(e){
+   status.textContent=String(e&&e.message||e)
+  }finally{
+   r.busy=false;genBusy=false;refresh()
+   for(const id of locked)$(id).disabled=restoring
+  }
+ }
+ $('gen-upload').onclick=()=>{if(genTarget)$('gen-file').click()}
+ $('gen-file').onchange=()=>{const f=$('gen-file').files[0];$('gen-file').value='';if(f&&genTarget){const r=genTarget;genDialog.close();upload(r,f)}}
  $('pickIdle').onclick=()=>{tab('idle');items[0].file.click()}
  // Local receiver and clean output window. No platform session or microphone access.
  function disconnectFeed(){}
@@ -729,6 +899,7 @@ function virtualDesk(){
   for(const key of keys)$(key).value=d.options[key]
   items.forEach((r,j)=>{
    const row=d.rows[j]
+   if(!row)return
    Object.assign(r,row.fields)
    r.url='' // the previous setup owns its URLs while inactive
    attach(r,row.asset)
@@ -739,7 +910,7 @@ function virtualDesk(){
   info(d.dirty?t('当前方案尚未导出。','This setup has unsaved changes.'):'')
   note(t('当前方案 · ','Current setup · ')+d.name)
  }
- function addDeck(name,rows=starter.map(r=>({fields:record(r)})),options=baseline){
+ function addDeck(name,rows=items.map(r=>({fields:record(r)})),options=baseline){
   const i=decks.length
   decks.push({name,rows,options,dirty:false})
   select.add(new Option((i+1)+' · '+name,i))
@@ -769,13 +940,19 @@ function virtualDesk(){
   const meta=JSON.parse(await file.slice(4,4+size).text())
   const legacy=meta.format==='MSP-loops-1'
   if(!legacy&&meta.format!=='MSP-loops-2')throw Error()
-  if(!Array.isArray(meta.clips)||meta.clips.length!==(legacy?22:items.length))throw Error()
+  if(!Array.isArray(meta.clips)||meta.clips.length<(legacy?22:starter.length)||meta.clips.length>starter.length+40)throw Error()
   const options=legacy?baseline:meta.options
   for(const k of keys)if(!Array.from($(k).options).some(o=>o.value===options[k]))throw Error()
   let offset=size+4
-  const rows=starter.map((base,i)=>{
-   const c=meta.clips[i]
-   if(legacy&&i>=22)return {fields:record(base)}
+  const extras=[]
+  for(let i=starter.length;i<meta.clips.length;i++){
+   if(!kinds.includes(meta.clips[i].kind))throw Error()
+   const extra=newClip(meta.clips[i].kind,'')
+   extra.i=nextSlot++
+   extras.push(extra)
+  }
+  const rows=meta.clips.map((c,i)=>{
+   const base=starter[i]||extras[i-starter.length]
    if(!Number.isSafeInteger(c.size)||c.size<0||c.size>file.size-offset||typeof c.file!=='string'||typeof c.type!=='string'||typeof c.key!=='string'||c.key.length>64||typeof c.name!=='string'||c.name.length>42||![1,2,3,4,5].includes(c.loops))throw Error()
    if(!legacy&&(c.kind!==base.kind||!Number.isInteger(c.value)||c.value<0||c.value>999999||typeof c.instant!=='boolean'))throw Error()
    const fields=record({...base,key:c.key,name:c.name,loops:base.kind==='idle'?1:c.loops,value:legacy?0:c.value,instant:!legacy&&c.instant})
@@ -783,10 +960,12 @@ function virtualDesk(){
    const media=c.size?new File([file.slice(start,offset)],c.file,{type:accept.split(',').includes(c.type)?c.type:'video/mp4'}):null
    return {fields,media}
   })
+  for(let i=rows.length;i<starter.length;i++)rows.push({fields:record(starter[i])})
   if(offset!==file.size)throw Error()
   const name=String(legacy?file.name.replace(/\.mspclips$/i,''):meta.name||'').trim().slice(0,42)||nameFor(decks.length)
   try{
    for(const row of rows)if(row.media){row.asset=await inspect(row.media);delete row.media}
+   for(const extra of extras){items.push(extra);mount(extra)}
    return addDeck(name,rows,options)
   }catch(e){for(const row of rows)if(row.asset)URL.revokeObjectURL(row.asset.url);throw e}
  }
@@ -810,7 +989,7 @@ function virtualDesk(){
    decks[idx].sample=true
    switchTo(idx)
    info(t('示例复用 4 条样片，仅用于测试播控。','Four sample videos are reused for testing.'))
-   note(t('点击「开始直播」，试发「你好」、玫瑰或星星。星星可插播。','Start playback. Try hello, Rose or Star. Star cuts in immediately.'))
+   note(t('点击「开始直播」，试发「你好」、玫瑰或星星。星星插播会在当前片段完整播完后播出。','Start playback. Try hello, Rose or Star. Star plays first once the current clip ends in full.'))
   }catch{
    for(const r of rows)if(r.asset)URL.revokeObjectURL(r.asset.url)
    note(t('示例暂不可用，请上传自己的视频。','Sample unavailable. Upload your own clips.'))
@@ -847,27 +1026,37 @@ if(!real){virtualDesk();return}
 main.classList.add('live')
 main.innerHTML=`<div class="pair heading"><h1>${title}</h1><a href="${home}">← ${t('返回介绍页','Overview')}</a></div>
 <div class="desk"><section class="panel monitor">
-<div class="pair"><h2>${camera}${t('真人直播后台','Live control room')}</h2><span class="status" role="status" id="badge"></span></div>
+<div class="pair"><h2>${camera}${t('画面预览','Preview')}</h2><span class="status" role="status" id="badge"></span></div>
 <div class="screen" id="view"><div id="empty">${camera}<b id="hint"></b><p id="instructions"></p></div>
 <video id="camera" muted playsinline hidden></video><canvas id="result" hidden></canvas></div>
 <div class="pair sub"><span id="message" role="status"></span><button id="remove" hidden>${t('取消选择','Deselect')}</button><button id="full" disabled>${t('全屏','Fullscreen')}</button></div>
+<small>${t('仅本机预览 · 不采集声音 · 未推流','Local preview · No microphone or broadcast')}</small>
 </section><aside class="panel">
-<h2><i>1</i>${t('打开摄像头','Start camera')}</h2>
+<h2><i>1</i>${t('直播设置','Live setup')}</h2>
 <label>${t('视频输入','Video input')}<select id="device"><option value="">${t('默认摄像头','Default camera')}</option></select></label>
-<fieldset><legend>${t('画质','Quality')}</legend><div class="choices">${[480,720,1080].map(n=>'<label><input type="radio" name="quality" value="'+n+'" '+(n===720?'checked':'')+'>'+n+'p</label>').join('')}</div></fieldset>
 <button class="primary" id="toggle">${camera}${t('打开摄像头','Start camera')}</button>
 <small id="note" role="status"></small>
-<fieldset><legend>${t('出镜方式','Appearance')}</legend><div class="choices"><label><input type="radio" name="mode" checked value="face">${t('镜头换脸','Live face')}</label><label><input type="radio" name="mode" value="host" id="hostMode">${t('模板出镜','Portrait')}</label></div></fieldset>
+<fieldset><legend>${t('特效 · 出镜方式','Effect · Appearance')}</legend><div class="choices"><label><input type="radio" name="mode" checked value="face">${t('实时换脸','Live face')}</label><label><input type="radio" name="mode" value="host" id="hostMode">${t('模板出镜','Portrait')}</label></div></fieldset>
 <div class="steps"><h2>${t('当前模板','Current template')}</h2>
 <div class="current"><img id="reference" hidden alt=""><span id="selected"></span></div>
-<p id="explain">${t('实时替换面部，保留你的发型、服装和背景。请使用获授权的正脸照。','Live face replacement keeps your hair, clothes and background. Use an authorized front-facing portrait.')}</p>
-<small>${t('仅本机预览 · 不采集声音 · 未推流','Local preview · No microphone or broadcast')}</small></div></aside>
-<section class="panel shelf"><div class="pair"><h2><i>2</i>${t('我的网红','My influencers')}</h2><div class="tools">
-${shared?'':'<button id="add">'+t('＋ 上传人像','＋ Add portrait')+'</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>'}
+<p id="explain">${t('实时替换面部，保留你的发型、服装和背景。请使用获授权的正脸照。','Live face replacement keeps your hair, clothes and background. Use an authorized front-facing portrait.')}</p></div>
+<fieldset><legend>${t('输出比例与清晰度','Aspect & quality')}</legend><div class="choices">${[480,720,1080].map(n=>'<label><input type="radio" name="quality" value="'+n+'" '+(n===720?'checked':'')+'>'+n+'p</label>').join('')}</div>
+<small>${t('输出比例固定 16:9（本机预览），自定义比例未接通。','Aspect is fixed at 16:9 for local preview; custom ratios are not available.')}</small></fieldset>
+</aside>
+<section class="panel shelf"><div class="pair"><h2><i>2</i>${t('参考图 · 我的网红','Look · My influencers')}</h2><div class="tools">
 <a href="roles.html?from=real&lang=${t('zh','en')}#edit">${t('网红仓库','Library')} ↗</a></div></div>
+<p class="shelf-note">${t('参考图仅支持从网红仓库选择模板，不支持上传自定义照片。','Looks come from the influencer library only; custom photo uploads are not supported.')}</p>
 <div class="pickStep"><span id="pickHint"></span><button type="button" id="suggested" hidden disabled></button></div>
-<div id="rail"></div></section></div>
-${shared?'':'<footer><a href="msp-licenses.html" target="_blank" rel="noopener">'+t('许可与源码','Licenses and source')+'</a></footer>'}`
+<div id="rail"></div></section>
+<section class="panel shelf tune"><h2><i>3</i>${t('直播调优','Live tuning')}</h2>
+<div class="tune-grid">
+<div class="tune-card"><b>${t('画质档位','Quality tier')}</b><small>${t('与「输出比例与清晰度」联动：480p／720p／1080p 为本机采集画质；按网络自动升降档未接通。','Matches the quality above; network-adaptive tiers are not connected.')}</small><span class="tag-sim">${t('自适应升降档 · 未接通','Adaptive tiers · off')}</span></div>
+<div class="tune-card"><b>${t('生成画面美颜','Beauty')}</b><small>${t('磨皮、美白等美颜滤镜未接通，不影响本机预览画面。','Beauty filters are not connected and do not affect the local preview.')}</small><span class="tag-sim">${t('未接通','Not connected')}</span></div>
+<div class="tune-card"><b>${t('链路数据','Link stats')}</b><small>${t('本机预览、未推流，无远端链路指标。','Local preview, no broadcast — no remote link stats.')}</small><span class="tag-sim">${t('未接通 · 非模拟数据','Not connected · no fake data')}</span>
+<ul class="tune-list"><li>${t('画面来源','Source')}<b>${t('本机摄像头','Local camera')}</b></li><li>${t('处理方式','Processing')}<b>${t('本机浏览器','On this device')}</b></li><li>${t('麦克风','Microphone')}<b>${t('不采集','Not captured')}</b></li><li>${t('推流','Broadcast')}<b>${t('未推流','Off')}</b></li></ul></div>
+<div class="tune-card"><b>${t('声音 · 变声','Voice')}</b><small>${t('人物声音自定义与实时变声为规划功能。','Custom voice and live voice changing are planned features.')}</small><span class="tag-dev">${t('开发中','In development')}</span></div>
+</div></section></div>
+${shared?'':'<footer><a href="msp-licenses.html" target="_blank" rel="noopener">'+t('许可与源码','Licenses and source')+'</a><span>'+t('联系方式：','Contact: ')+'15994756500</span><span>Copyright © 星造娱乐传媒（深圳）有限公司</span><a href="msp-terms.html?lang='+t('zh','en')+'">'+t('企业服务条款','Enterprise Terms')+'</a></footer>'}`
 const video=$('camera'),out=$('result'),ref=$('reference'),message=$('message')
 const open=t('打开摄像头','Start camera'),prompt=t('点击「我的网红」中的缩略图即可替换镜头形象。','Select a thumbnail in My influencers to replace your on-camera look.')
 const wait=t('先打开摄像头','Start the camera first')

@@ -5,6 +5,7 @@ const root=document.documentElement,header=document.querySelector('body>header')
 const file=location.pathname.split('/').pop()||'index.html'
 const roles=file==='roles.html',price=file==='pricing.html',account=file==='account.html',auth=['login.html','register.html'].includes(file)
 const intro=file==='index.html'||file.startsWith('intro-')
+const vlive=file.startsWith('intro-virtual-live-') // P1-1227：新增「AI虚拟直播」页类目
 const q=new URLSearchParams(location.search)
 const theme=(roles?q.get('from'):root.dataset.theme)==='real'?'real':'virtual'
 const color=roles||((auth||account)&&q.get('brand')==='roles')?'roles':theme
@@ -16,7 +17,7 @@ const signPage=()=> 'account.html'+ctx()
 function safeNext(raw=q.get('next')){
  if(raw)try{
   const u=new URL(raw,location.href)
-  if(u.origin===location.origin&&/^\/(?:account|roles|pricing|msp-studio-(?:real|virtual)|index|intro-real-(?:en|zh)|intro-virtual-en)\.html$/.test(u.pathname))return u.pathname+u.search+u.hash
+  if(u.origin===location.origin&&/^\/(?:account|roles|pricing|msp-studio-(?:real|virtual)|index|intro-real-(?:en|zh)|intro-virtual-en|intro-virtual-live-(?:en|zh))\.html$/.test(u.pathname))return u.pathname+u.search+u.hash
  }catch{}
  return signPage()
 }
@@ -36,6 +37,7 @@ function loginLink(page='login'){
 const base=(mode,locale)=>mode==='real'?'intro-real-'+locale+'.html':locale==='en'?'intro-virtual-en.html':'index.html'
 function languageLink(){
  const other=t('en','zh')
+ if(vlive)return 'intro-virtual-live-'+other+'.html'+location.search+location.hash // 新页中英互切不串类目
  if(intro)return base(theme,other)+location.search+location.hash
  const u=new URL(location.href)
  u.searchParams.set('lang',other)
@@ -57,7 +59,7 @@ function render(state){
  if(typeof state==='boolean')signed=state
  const l=lang(),home=base(theme,l)
  const studio='msp-studio-'+(roles?'real':theme)+'.html?lang='+l
- const highlighted=roles?'roles':intro||file.startsWith('msp-studio-')?theme:''
+ const highlighted=vlive?'vlive':roles?'roles':intro||file.startsWith('msp-studio-')?theme:''
  const here=v=>highlighted===v?'aria-current="page"':''
  const acct=signed?signPage():loginLink()
  const label=signed?t('我的账户','My account'):t('登录','Sign in')
@@ -66,7 +68,8 @@ function render(state){
  <button id="${price?'dl-entry':'download'}" aria-haspopup="dialog">${t('下载','Download')}</button></div>
  <nav aria-label="${t('主导航','Main navigation')}">
  <a href="${base('real',l)}" ${here('real')}>${t('AI真人直播','AI Live')}</a>
- <a href="${base('virtual',l)}" ${here('virtual')}>${t('AI虚拟直播','AI Virtual')}</a>
+ <a href="${base('virtual',l)}" ${here('virtual')}>${t('AI虚拟录播','AI Virtual Recorded')}</a>
+ <a href="intro-virtual-live-${l}.html" ${here('vlive')}>${t('AI虚拟直播','AI Virtual Live')}</a>
  <a id="rolesNav" href="roles.html?lang=${l}&from=${theme}#edit" ${here('roles')}>${title}</a></nav>
  <div class="msp-right"><a id="mspPricing" href="pricing.html?theme=${theme}&lang=${l}" ${price?'aria-current="page"':''}>${t('定价','Pricing')}</a>
  <a id="lang-globe" class="globe" aria-label="${t('English','中文')}" title="${t('English','中文')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
@@ -104,6 +107,7 @@ async function refresh(){
   if(rev!==version)return
   if(!r.ok&&r.status!==401)throw Error()
   render(r.ok&&me.ok===true)
+  window.MSPBilling?.account(r.ok&&me.ok===true?me:null)
   if(account){
    if(!signed)return location.replace(loginLink())
    window.MSPAccount.show(me)

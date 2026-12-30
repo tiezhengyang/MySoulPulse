@@ -98,3 +98,6 @@ body #mspBar.msp-bar .brand,body #mspBar.msp-bar .globe{padding:0}
  body #mspBar.msp-bar .brand{width:auto}
  body #mspBar.msp-bar nav a{min-height:34px}
 }
+
+/* T-MSP-JITTER-1229 微单：稳定预留滚动条槽，消除有/无滚动条页的导航横移（Yang 12-29 15:18 建议口径） */
+html{scrollbar-gutter:stable}

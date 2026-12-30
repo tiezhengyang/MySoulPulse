@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-theme="virtual">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Virtual Live · MySoulPulse</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="msp-gallery.css"><script defer src="msp-scenarios.js"></script>
+<link rel="stylesheet" href="msp-scenarios.css">
+<link rel="stylesheet" href="msp-intro-polish.css">
+<script defer src="msp-gallery.js"></script>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css?v=1229-j1">
+<link rel="stylesheet" href="msp-vpurple.css?v=1228-p5">
+<style>/* T-MSP-PURPLE-1228 (Yang 12-28 14:07): layout rebuilt from the five reference shots (see msp-vpurple.css).
+   This block keeps only the theme: all three variable sets stay purple (styles.css accents, msp-intro-polish
+   msp-tone fills, msp-nav brand-tone). Purple fills keep white text on deep purple #6C3FE8 for contrast;
+   the current nav pill uses the lighter #9E7BFF (~5.5:1, passes AA). */
+html[data-theme="virtual"] {
+  --pink: #9E7BFF;
+  --pink-strong: #6C3FE8;
+  --pink-wash: rgba(158, 123, 255, 0.14);
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(108, 63, 232, 0.35);
+  --accent-line: rgba(158, 123, 255, 0.55);
+}
+:root { --msp-tone: #6C3FE8; --msp-title: #9E7BFF; --msp-on: #ffffff; }
+html[data-msp] { --brand-tone: #6C3FE8; --on-tone: #ffffff; }
+body #mspBar [aria-current=page] { color: #9E7BFF; }
+</style></head><body>
+<header class="topbar">
+<div class="brand-group"><a class="brand" href="intro-virtual-en.html"><img src="assets/logo-horizontal-mintgreen.png" alt="MySoulPulse"></a>
+<button class="btn" type="button" id="download" aria-haspopup="dialog">Download</button></div>
+<nav class="topnav" aria-label="Studio type"><a href="intro-real-en.html">AI Live</a><a href="intro-virtual-en.html">AI Virtual Recorded</a><a href="intro-virtual-live-en.html" aria-current="page">AI Virtual Live</a><a id="rolesNav" href="roles.html?lang=en&amp;from=real#library">AI Influencer Library</a></nav>
+<div class="topbar-right"><a class="globe" href="intro-virtual-live-zh.html" hreflang="zh-CN" aria-label="中文"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+<a class="btn btn-primary" href="msp-studio-virtual-live.html?lang=en">Start creating</a></div></header>
+<main>
+
+<!-- 1. Hero panel: copy on the left, avatar preview on the right -->
+<section class="vp-hero" aria-labelledby="vp-hero-title">
+<div class="vp-hero-panel">
+  <div>
+    <h1 id="vp-hero-title">A digital host<br><span class="accent">who reads the room.</span></h1>
+    <p class="vp-desc">Talk to a digital host right in your browser, no install. Or create your own character with a look, a persona, knowledge and a voice, and let it host your livestream.</p>
+    <div class="vp-cta"><button type="button" class="btn btn-primary" id="vp-hero-open">Try the digital host　→</button>
+    <button class="vp-cta-alt" type="button" id="vp-create-cta">Customize my host</button></div>
+  </div>
+  <div class="vp-stage" aria-label="Avatar preview">
+    <span class="vp-badge"><i></i>Now previewing</span>
+    <div class="vp-arrows"><button type="button" id="vp-prev" aria-label="Previous host">‹</button><button type="button" id="vp-next" aria-label="Next host">›</button></div>
+    <video id="vp-vid" muted loop playsinline preload="metadata"></video>
+    <div class="vp-infobar"><span class="vp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="vp-who"><b id="vp-who-name"></b><small id="vp-who-intro"></small></span>
+      <a class="btn btn-primary btn-sm" href="msp-studio-virtual-live.html?lang=en">Start a chat</a></div>
+  </div>
+</div>
+</section>
+
+<!-- 3. Pick a character: the new-character card comes first -->
+<p class="vp-pick-head">Pick a character to start chatting, or <button type="button" id="vp-new-open">create a new one</button></p>
+<div class="vp-pick-grid" id="vp-pick-grid"></div>
+
+<!-- Page tail kept from the old version (outside the five reference shots) -->
+<section class="landing-section scene-end" id="pricing"><div><span class="scene-label">MSP</span>
+    <h2>Try the camera preview</h2>
+    <p>Bring an authorized reference image and check your framing in the studio.</p>
+    <a href="msp-studio-virtual-live.html?lang=en">Open Virtual Studio →</a><a href="pricing.html?theme=virtual&amp;lang=en">View plans →</a></div>
+    <div id="faq"><span class="scene-label">FAQ</span><details><summary>Does previewing start a stream?</summary><p>No. Camera access is requested only when you start a preview. The clips are examples. Check the studio for available features.</p></details><details><summary>What can I use as a reference?</summary><p>Use a character image you own or have permission to use. Choose a PNG, JPG or WebP file up to 10 MB.</p></details><details><summary>Where can I check my streaming time?</summary><p>Sign in and open Account to review your plan and remaining time.</p></details></div></section>
+</main>
+<footer class="msp-footer"><strong>MySoulPulse</strong><a href="pricing.html?theme=virtual&amp;lang=en">Pricing</a><a href="login.html?theme=virtual">Sign in</a><a href="account.html?theme=virtual">Account</a></footer>
+<dialog id="dl" aria-labelledby="dl-title"><form method="dialog"><button class="btn" aria-label="Close">✕</button></form>
+<h2 id="dl-title">Desktop download</h2><h3>Windows 10 / 11 · x64</h3><p>Installer pending release.</p><h3>macOS</h3><p>Use the web app for now.</p><p class="dl-note-p">Desktop and web share one MySoulPulse account; in-place upgrades keep your local character assets and settings, with migration notes shipped per release.</p></dialog>
+
+<!-- 4. Create-a-character dialog -->
+<dialog id="vp-create" class="vp-dialog" aria-labelledby="vp-create-title">
+<div class="vp-dlg-head"><h2 id="vp-create-title">Create a new character</h2><button class="vp-dlg-close" type="button" data-close aria-label="Close">✕</button></div>
+<div class="vp-create">
+  <figure class="vp-upload">
+    <label id="vp-upload-label"><input type="file" id="vp-photo" accept="image/*">
+      <span class="vp-plus" aria-hidden="true">＋</span><span class="vp-up-txt">Upload photo</span>
+    </label>
+    <figcaption class="vp-upload-note">Only use images you own or are licensed to use</figcaption>
+  </figure>
+  <div>
+    <div class="vp-field"><div class="vp-lab"><b>Name</b><span class="vp-count"><span id="vp-name-n">0</span>/10</span></div>
+      <input id="vp-name" maxlength="10" placeholder="Enter a name"></div>
+    <div class="vp-field"><div class="vp-lab"><b>Character description</b><span class="vp-count"><span id="vp-desc-n">0</span>/5000</span></div>
+      <textarea id="vp-desc" maxlength="5000" placeholder="Gender/age: e.g. female, 24&#10;Occupation: e.g. consultant&#10;Personality: e.g. bright and witty&#10;Speech style: e.g. humorous"></textarea></div>
+    <div class="vp-field"><div class="vp-lab"><b>Knowledge base<span class="vp-tag">Demo</span></b></div>
+      <button class="vp-docbtn" type="button" id="vp-doc">⇪ Choose document</button>
+      <input type="file" id="vp-doc-file" accept=".txt,.doc,.docx" hidden>
+      <p class="vp-hint" id="vp-doc-hint">TXT / DOC / DOCX. Local demo: only the file name is kept, nothing is uploaded.</p></div>
+    <div class="vp-field"><div class="vp-lab"><b>Voice</b></div>
+      <button class="vp-voicebtn" type="button" id="vp-voice-open" aria-haspopup="dialog"><span id="vp-voice-label">Choose a voice</span><span class="vp-chev" aria-hidden="true">›</span></button></div>
+    <button class="vp-submit" type="button" id="vp-submit">Submit</button>
+    <p class="vp-formnote" id="vp-formnote" role="status"></p>
+  </div>
+</div>
+</dialog>
+
+<!-- 5. Voice picker dialog -->
+<dialog id="vp-voice" class="vp-dialog vp-voice" aria-labelledby="vp-voice-title">
+<div class="vp-dlg-head"><h2 id="vp-voice-title">Choose a voice</h2><button class="vp-dlg-close" type="button" data-close aria-label="Close">✕</button></div>
+<div class="vp-tabs" role="group" aria-label="Voice filter">
+<button type="button" data-vtab="mine">Mine</button>
+<button type="button" data-vtab="all" class="on">All</button>
+<button type="button" data-vtab="m">Male</button>
+<button type="button" data-vtab="f">Female</button>
+</div>
+<div class="vp-vlist" id="vp-vlist"></div>
+<p class="vp-devnote"><span class="vp-tag">In development</span>Voice changing is still in development. This dialog demos preview and selection only: it produces no real voice change, and no provider is committed.</p>
+</dialog>
+
+<script>
+(()=>{
+'use strict'
+const $=s=>document.querySelector(s)
+const STUDIO='msp-studio-virtual-live.html?lang=en'
+const CAT_NAME={daily:'Everyday',stage:'Stage & style',radio:'Radio & anime'}
+// Demo cast: P3 uses the recording page's last 10 clips (assets/virtual-preview 11~20, image + video); names/intros kept as before, none invented
+const CAST=[
+ {id:'xiaoman',img:'11',t:'0:10',cat:'daily',name:'Xiaoman',intro:'Soft-spoken company for everyday talk.',greet:'You are here. How was your day?'},
+ {id:'atang',img:'12',t:'0:10',cat:'daily',name:'Atang',intro:'The smiling girl next door.',greet:'Sit down, take your time.'},
+ {id:'xingye',img:'13',t:'0:10',cat:'stage',name:'Xingye',intro:'Stage rhythm, instant response.',greet:'Tonight’s stage is mine.'},
+ {id:'roco',img:'14',t:'0:08',cat:'stage',name:'Roco',intro:'Trend-hopper who dares to try.',greet:'Want to see the new fit?'},
+ {id:'wanfeng',img:'15',t:'0:10',cat:'radio',name:'Wanfeng',intro:'Late-night radio voice, easy to unwind to.',greet:'Good evening. Request a song.'},
+ {id:'micha',img:'16',t:'0:30',cat:'radio',name:'Micha',intro:'Anime fan with a fresh playlist.',greet:'Come in, the playlist just updated.'},
+ {id:'zhixia',img:'17',t:'0:10',cat:'daily',name:'Wenyan',intro:'Life-hack buddy for a smoother day.',greet:'Let’s take a walk after dinner.'},
+ {id:'chengchuan',img:'18',t:'0:10',cat:'stage',name:'Chengchuan',intro:'Rap and street dance, full energy.',greet:'The beat is already rolling.'},
+ {id:'suri',img:'19',t:'0:09',cat:'radio',name:'Suri',intro:'From old songs to this season’s anime.',greet:'What shall we play next?',gridHide:true},
+ {id:'bailu',img:'20',t:'0:10',cat:'daily',name:'Bailu',intro:'A quiet listener for your off days.',greet:'I’m here. Go ahead.'}]
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+
+// 1. Stage carousel
+const vid=$('#vp-vid')
+let cur=0
+function showStage(i){
+ cur=(i+CAST.length)%CAST.length
+ const c=CAST[cur]
+ vid.src='assets/virtual-preview/'+c.img+'.mp4'
+ vid.poster='assets/virtual-preview/'+c.img+'.jpg'
+ vid.play().catch(()=>{})
+ $('#vp-who-name').textContent=c.name
+ $('#vp-who-intro').textContent=CAT_NAME[c.cat]+' · '+c.intro
+}
+$('#vp-prev').onclick=()=>showStage(cur-1)
+$('#vp-next').onclick=()=>showStage(cur+1)
+showStage(0)
+
+// 3. Pick grid (new-character card first; card look matches the recorded page: picture + hover video + duration)
+const pickGrid=$('#vp-pick-grid')
+pickGrid.insertAdjacentHTML('beforeend',CAST.filter(c=>!c.gridHide).map(c=>`<a class="vp-pickcard" href="${STUDIO}" aria-label="${esc(c.name)}, start a chat">
+<img loading="lazy" decoding="async" src="assets/virtual-preview/${c.img}.jpg" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/${c.img}.mp4" aria-hidden="true"></video>
+<span class="vp-time">${c.t}</span>
+<figcaption><b>${esc(c.name)}</b><small>${esc(c.greet)}</small></figcaption></a>`).join(''))
+const newCard=document.createElement('button')
+newCard.type='button';newCard.className='vp-new';newCard.id='vp-new-card'
+newCard.innerHTML='<i aria-hidden="true">＋</i><b>New character</b>'
+pickGrid.prepend(newCard)
+
+// Hover plays the clip: enter plays, leave stops, one at a time (same behaviour as the recorded page's virtual-showcase.js)
+let hoverVid=null
+function stopHover(){
+ if(!hoverVid)return
+ const v=hoverVid;hoverVid=null
+ const card=v.closest('.vp-pickcard');if(card)card.classList.remove('is-playing')
+ v.pause();v.removeAttribute('src');v.load()
+}
+pickGrid.addEventListener('pointerenter',e=>{
+ if(e.pointerType!=='mouse')return
+ const card=e.target.closest('.vp-pickcard');if(!card)return
+ const v=card.querySelector('video');if(!v||hoverVid===v)return
+ stopHover()
+ hoverVid=v
+ v.addEventListener('playing',()=>{if(hoverVid===v)card.classList.add('is-playing')},{once:true})
+ v.addEventListener('ended',()=>{if(hoverVid===v)stopHover()},{once:true})
+ v.muted=true;v.src=v.dataset.src;v.play().catch(()=>{})
+},true)
+pickGrid.addEventListener('pointerleave',e=>{
+ const card=e.target.closest('.vp-pickcard')
+ if(card&&hoverVid&&card.contains(hoverVid))stopHover()
+},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHover()})
+
+// 4. Create-a-character dialog
+const createDlg=$('#vp-create'),voiceDlg=$('#vp-voice')
+let photoUrl=null
+function openCreate(){photoUrl=null;$('#vp-name').value='';$('#vp-desc').value='';$('#vp-name-n').textContent='0';$('#vp-desc-n').textContent='0'
+ $('#vp-voice-label').textContent='Choose a voice';$('#vp-doc-hint').textContent='TXT / DOC / DOCX. Local demo: only the file name is kept, nothing is uploaded.'
+ $('#vp-formnote').textContent='';$('#vp-formnote').classList.remove('ok')
+ const old=$('#vp-upload-label img');if(old)old.remove()
+ createDlg.showModal();$('#vp-name').focus()}
+// T-MSP-VLIVE-1229 ①: "Customize my host" now goes to the library custom flow instead of the dialog (other bindings untouched)
+$('#vp-create-cta').onclick=()=>{location.href='roles.html?lang=en&from=virtual#custom'}
+$('#vp-new-open').onclick=openCreate
+$('#vp-hero-open').onclick=openCreate
+newCard.onclick=openCreate
+$('#vp-name').oninput=e=>$('#vp-name-n').textContent=String(e.target.value.length)
+$('#vp-desc').oninput=e=>$('#vp-desc-n').textContent=String(e.target.value.length)
+$('#vp-photo').onchange=()=>{
+ const f=$('#vp-photo').files[0]
+ if(!f)return
+ if(!f.type.startsWith('image/')){$('#vp-formnote').textContent='Please choose an image file.';return}
+ if(f.size>10*1024*1024){$('#vp-formnote').textContent='The image is over 10 MB. Please pick another.';return}
+ const reader=new FileReader()
+ reader.onload=()=>{photoUrl=reader.result
+  const lab=$('#vp-upload-label');const old=lab.querySelector('img');if(old)old.remove()
+  const img=document.createElement('img');img.src=reader.result;img.alt='Selected photo preview';lab.append(img)
+  $('#vp-formnote').textContent=''}
+ reader.readAsDataURL(f)
+}
+$('#vp-doc').onclick=()=>$('#vp-doc-file').click()
+$('#vp-doc-file').onchange=()=>{const f=$('#vp-doc-file').files[0]
+ $('#vp-doc-hint').textContent=f?`Selected “${f.name}” (local demo: file name only, nothing uploaded)`:'TXT / DOC / DOCX. Local demo: only the file name is kept, nothing is uploaded.'}
+$('#vp-submit').onclick=()=>{
+ const name=$('#vp-name').value.trim(),desc=$('#vp-desc').value.trim()
+ const note=$('#vp-formnote');note.classList.remove('ok')
+ if(!photoUrl){note.textContent='Upload a character photo first.';return}
+ if(!name){note.textContent='Enter a name first.';return}
+ const line=(desc.split('\n').find(l=>l.trim())||'My new character').trim()
+ const card=document.createElement('a')
+ card.className='vp-pickcard';card.href=STUDIO;card.setAttribute('aria-label',name+', start a chat')
+ card.innerHTML=`<img src="${photoUrl}" alt=""><figcaption><b>${esc(name)}</b><small>${esc(line.slice(0,26))}</small></figcaption>`
+ pickGrid.insertBefore(card,pickGrid.children[1]||null)
+ note.classList.add('ok');note.textContent='Created on this page (local demo: nothing uploaded, no charge)'
+ setTimeout(()=>createDlg.close(),700)
+}
+
+// 5. Voice picker (preview is a synthesized placeholder tone)
+const VOICES=[
+ {id:'azhe',name:'A-Zhe',desc:'Bright male voice',g:'m',hz:210},
+ {id:'xiangbei',name:'Xiangbei',desc:'Deep male voice',g:'m',hz:132},
+ {id:'nanzhi',name:'Nanzhi',desc:'Soft female voice',g:'f',hz:330,mine:true},
+ {id:'qingyue',name:'Qingyue',desc:'Clear female voice',g:'f',hz:372},
+ {id:'luochuan',name:'Luochuan',desc:'Boyish voice',g:'m',hz:252},
+ {id:'wanqing',name:'Wanqing',desc:'Soothing female voice',g:'f',hz:296,mine:true}]
+let vTab='all',pickedId=null,ac=null,timer=null,playingId=null
+function stopPlay(){
+ if(timer){clearInterval(timer);timer=null}
+ if(ac){ac.close().catch(()=>{});ac=null}
+ playingId=null
+ document.querySelectorAll('.vp-play').forEach(b=>{b.textContent='▶';b.setAttribute('aria-pressed','false')})
+}
+function renderVoices(){
+ const list=VOICES.filter(v=>vTab==='all'||(vTab==='mine'?v.mine:v.g===vTab))
+ $('#vp-vlist').innerHTML=list.map(v=>`<div class="vp-vrow${v.id===pickedId?' picked':''}">
+<button class="vp-play" type="button" data-play="${v.id}" aria-pressed="false" aria-label="Preview ${esc(v.name)}">▶</button>
+<span class="vp-vwho"><b>${esc(v.name)}</b><small>${esc(v.desc)}${v.mine?' · mine':''}</small></span>
+<button class="vp-pick" type="button" data-pick="${v.id}">${v.id===pickedId?'Selected':'Select'}</button></div>`).join('')
+}
+document.querySelectorAll('.vp-tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.vp-tabs button').forEach(x=>x.classList.toggle('on',x===b))
+ vTab=b.dataset.vtab;stopPlay();renderVoices()
+})
+$('#vp-vlist').onclick=e=>{
+ const pb=e.target.closest('[data-play]'),kb=e.target.closest('[data-pick]')
+ if(pb){
+  const v=VOICES.find(x=>x.id===pb.dataset.play)
+  if(playingId===v.id){stopPlay();return}
+  stopPlay();playingId=v.id;pb.textContent='■';pb.setAttribute('aria-pressed','true')
+  ac=new(window.AudioContext||window.webkitAudioContext)()
+  const seq=[1,1.19,0.9,1.5,1.19];let i=0
+  const step=()=>{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain()
+   o.type=v.g==='m'?'triangle':'sine';o.frequency.setValueAtTime(v.hz*seq[i%seq.length],t)
+   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3)
+   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.32);i++}
+  step();timer=setInterval(step,360)
+ }
+ if(kb){pickedId=kb.dataset.pick;renderVoices()
+  const v=VOICES.find(x=>x.id===pickedId)
+  $('#vp-voice-label').textContent=v.name+' · '+v.desc
+  stopPlay();setTimeout(()=>voiceDlg.close(),250)}
+}
+$('#vp-voice-open').onclick=()=>{renderVoices();voiceDlg.showModal()}
+voiceDlg.addEventListener('close',stopPlay)
+renderVoices()
+
+// Shared dialog close
+;[createDlg,voiceDlg].forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}))
+
+// Desktop download dialog (kept from before)
+const modal=document.getElementById('dl')
+document.getElementById('download').onclick=()=>modal.showModal()
+modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()}
+// T-MSP-VLIVE-1229 ⑥: shared nav recomputes the Create link per theme (msp-nav.js untouched);
+// this page-local observer re-points it to the new live studio after every nav re-render
+const navBar=document.querySelector('body>header')
+new MutationObserver(()=>{const a=navBar.querySelector('#create-entry');if(a&&a.getAttribute('href')!=='msp-studio-virtual-live.html?lang=en')a.setAttribute('href','msp-studio-virtual-live.html?lang=en')}).observe(navBar,{childList:true})
+try{sessionStorage.setItem('msp-theme','real')}catch{}
+})()
+</script><script defer src="msp-nav.js"></script><script defer src="msp-footer.js?v=1229-f1"></script></body></html>

@@ -29,7 +29,7 @@
   const footer=document.querySelector('.footer')
   footer.innerHTML=`<a href="${nav.theme==='real'?'intro-real-'+nav.lang()+'.html':t('index.html','intro-virtual-en.html')}">${t('返回首页','Back to home')}</a>`
   if(isAccount){
-   document.querySelector('.devbox summary').textContent=t('本地开发测试 · 模拟下单与支付','Developer testing · Simulated orders and payments')
+   document.querySelector('.devbox summary').textContent=t('本地开发测试 · 原有人民币模拟订单','Developer testing · Simulated orders and payments')
    document.querySelector('.devbox .hint').textContent=t('仅供本地模拟，不会发生实际支付。','Local simulation only. No real payments.')
    $('logout').textContent=t('退出登录','Sign out')
    $('logout').onclick=async()=>{
@@ -41,7 +41,7 @@
     }catch{message(t('退出失败，请重试。','Could not sign out. Please retry.'))}
     finally{$('logout').disabled=false}
    }
-   document.querySelectorAll('.acc-card h2').forEach((h,i)=>h.textContent=[t('套餐剩余时长','Plan balance'),t('永久加油包','Booster balance'),t('账户信息','Account details'),t('订单记录','Orders')][i])
+   document.querySelectorAll('.acc-card h2').forEach((h,i)=>h.textContent=[t('剩余额度（到期不清零）','Plan balance'),t('永久加油包','Booster balance'),t('账户信息','Account details'),t('订单记录','Orders')][i])
    document.querySelectorAll('.acc-card.full ul:first-of-type li span:first-child').forEach((el,i)=>el.textContent=i?t('注册日期','Joined'):t('登录账号','Account'))
    return
   }
@@ -49,7 +49,7 @@
   document.querySelectorAll('label[for]').forEach(el=>el.textContent=labels[el.htmlFor])
   document.querySelector('.auth-card>.muted').textContent=t('本地测试，请使用虚构资料。','Local testing only. Use fictional details.')
   $('account').placeholder=t('邮箱或 11 位手机号','Email or 11-digit phone number')
-  $('send-code').textContent=t('获取验证码','Get code')
+  $('send-code').textContent=t('获取邮箱验证码','Get email code')
   const submit=document.querySelector('button[type=submit]')
   submit.textContent=register?t('注册并登录','Register and sign in'):title
   const alt=document.querySelector('.auth-alt')
@@ -62,6 +62,7 @@
    $('tab-pwd').textContent=t('密码登录','Password');$('tab-code').textContent=t('验证码登录','Code')
    function mode(on){
     pwd=on
+    accountFields(!pwd)
     for(const key of ['pwd','code']){
      const active=(key==='pwd')===pwd
      $('tab-'+key).classList.toggle('on',active)
@@ -73,17 +74,34 @@
    }
    $('tab-pwd').onclick=()=>mode(true);$('tab-code').onclick=()=>mode(false);mode(true)
   }
+  function accountFields(emailOnly){
+   document.querySelector('label[for=account]').textContent=emailOnly?t('邮箱','Email'):t('邮箱或手机号','Email or phone')
+   $('account').type=emailOnly?'email':'text'
+   $('account').placeholder=emailOnly?'you@example.com':t('邮箱或 11 位手机号','Email or 11-digit phone number')
+  }
+  function validEmail(){
+   if(!register&&pwd)return true
+   const value=$('account').value.trim()
+   // Use the browser's email validation, which accepts addresses with international domains as entered.
+   const probe=document.createElement('input');probe.type='email';probe.value=value
+   if(value&&probe.validity.valid&&value.includes('@'))return true
+   message(t('请填写邮箱。验证码仅支持邮箱验证，当前不提供短信验证。','Enter an email address. Verification codes use email only; SMS is not available.'))
+   return false
+  }
+  if(register)accountFields(true)
   $('send-code').onclick=async()=>{
-   if(!$('account').reportValidity())return
+   if(!$('account').reportValidity()||!validEmail())return
+   $('code-hint').textContent=''
    $('send-code').disabled=true
    try{
     const data=await post('code/send',{account:$('account').value.trim(),purpose:register?'register':'login'})
-    if(data){$('code-hint').textContent=t('本地测试码 ','Local test code ')+data.dev_code+' · '+data.ttl_s+t(' 秒内有效，不发短信或邮件。','s. No message sent.');message('')}
+    if(data){$('code-hint').textContent=t('本地邮箱测试码 ','Local test code ')+data.dev_code+' · '+data.ttl_s+t(' 秒内有效，不发短信或邮件。','s. No message sent.');message('')}
    }catch{error()}finally{$('send-code').disabled=false}
   }
   $('f').onsubmit=async e=>{
    e.preventDefault()
    if(submit.disabled)return
+   if(!validEmail())return
    if(register&&$('password').value!==$('password2').value)return message(t('两次输入的密码不一致。','Passwords do not match.'))
    const body={account:$('account').value.trim()}
    if(register||pwd)body.password=$('password').value
@@ -111,7 +129,7 @@
   const active=expiry&&!s.expired&&Number.isFinite(left)&&left>0
   const days=Math.ceil(left/86400)
   const validity=left>=86400?days+t(' 天',days===1?' day':' days'):hours(Math.ceil(left/3600))
-  $('sub-hours').textContent=hours(active?s.hours:0)
+  $('sub-hours').textContent=hours(Number(s.hours)||0)
   $('sub-expire').textContent=!expiry?t('未订阅','No active plan'):expiry+' · '+(active?t('剩余 ','')+validity+t('',' left'):t('已到期','Expired'))
   $('boost-hours').textContent=hours(b.total_hours)
   function rows(key,data,empty=''){

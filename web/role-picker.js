@@ -4,7 +4,7 @@ const el=id=>document.getElementById(id),t=(z,e)=>document.documentElement.lang=
 const key='msp-pick-'+document.documentElement.dataset.theme,rail=el('rail'),ref=el('reference'),msg=el('message')
 const shared=!['127.0.0.1','localhost'].includes(location.hostname)
 const examples=[[100001, "林清禾", "Lin Qinghe"], [100002, "沈知意", "Shen Zhiyi"], [100003, "顾言辞", "Gu Yanci"], [100004, "苏晚星", "Su Wanxing"], [100006, "云舒瑶", "Yun Shuyao"], [100007, "陆野", "Lu Ye"], [100011, "姜映雪", "Jiang Yingxue"], [100013, "宁采薇", "Ning Caiwei"]].map(([id,z,e])=>({key:'host'+id,name:t(z,e),src:'assets/refs/'+id+'.webp',group:t('网红模板','Host templates'),template:true}))
-let scope='',revision=0,request=0,active='',object='',choices=[],local=[],signature='',counter=0
+let scope='',revision=0,request=0,active='',object='',choices=[],local=[],signature=''
 function remember(id){try{if(id)sessionStorage.setItem(key,id);else sessionStorage.removeItem(key)}catch{}}
 function stored(){try{return sessionStorage.getItem(key)}catch{return null}}
 function release(){if(object)URL.revokeObjectURL(object);object=''}
@@ -118,18 +118,6 @@ async function refresh(){
 }
 rail.addEventListener('msp-camera-off',()=>{if(active)pending=active;clear(false)})
 el('remove').onclick=()=>clear()
-if(el('file')){
- el('add').onclick=()=>el('file').click()
- el('file').onchange=async e=>{
-  const files=Array.from(e.target.files);e.target.value=''
-  if(!files.length||!unlocked())return
-  if(files.some(f=>!['image/png','image/webp','image/jpeg'].includes(f.type)||f.size>10485760)){
-   msg.textContent=t('请选用不超过 10 MB 的 PNG、JPG 或 WebP 图片。','Use PNG, JPEG or WebP up to 10 MB each.');return
-  }
-  const rows=files.map(f=>({key:'upload'+(++counter),src:URL.createObjectURL(f),name:f.name,group:t('本机图片','Local images'),local:true}))
-  local.unshift(...rows);paint();await choose(rows[0])
- }
-}
 window.addEventListener('focus',refresh)
 window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
 window.addEventListener('pagehide',()=>{request++;wipe(false)})

@@ -68,6 +68,7 @@ function words(k,i){
 const labels=()=>({edit:t('角色设定','Character setup'),custom:t('自定义','Custom'),cards:t('模板','Templates'),poses:t('姿势','Poses'),outfits:t('穿搭','Outfits'),faces:t('发型','Hairstyles')})
 icons.custom='M4 15v5h16v-5M12 16V3m-5 5 5-5 5 5'
 let uploads={},f={values:[150006,200366,10001,300001]},page,library={items:[],jobs:[]},pending=false,timer
+let personaDesc='',personaRef={},personaCurrent=null
 let sheet=null,cell=0,previousPrompt=null,uploadVersion=0
 const api='/msp/roles/',asset=id=>api+'asset/'+encodeURIComponent(id)
 const slotNames=()=>cats.map(k=>labels()[k])
@@ -86,6 +87,7 @@ function reset(){
  poseFrame='';featured=false
  outfitText=outfitCategory='';outfitPage=0
  f.values=[150006,200366,10001,300001];uploads={};uploadVersion++;setSheet(null);previousPrompt=null
+ personaDesc='';personaRef={};personaCurrent=null
 }
 function template(id){
  const r=refAt(0,id)
@@ -193,6 +195,52 @@ function slots(){
  }).join('')
 }
 const actionName=()=>t('生成 6 宫格','Create 6 views')
+// Persona cards reuse template photos; [z,left,top] crops the front-facing head/bust panel via CSS only.
+const personaCards=[
+ [150006,'暖光试装官','Warmlight fitting host','试装','Fitting',[4,-16,-195]],
+ [150001,'镜前穿搭模特','Mirror outfit model','试装','Fitting',[7,-332,-160]],
+ [150007,'带货直播间主持','Livestream sales host','虚拟主持','Virtual host',[4,-16,-195]],
+ [150008,'展厅讲解员','Showroom guide','虚拟主持','Virtual host',[4,-18,-195]],
+ [150004,'赛博电竞选手','Cyber esports player','电竞','Esports',[8.2,-352,-184]],
+ [150009,'竞技场冠军','Arena champion','电竞','Esports',[4,-18,-202]],
+ [150012,'校园偶像','Campus idol','动漫','Anime',[4,-14,-180]],
+ [150019,'月光剑客','Moonlight swordsman','动漫','Anime',[4.4,-18,-129]]
+]
+function personaCard(card,i){
+ const [id,zh,nameEn,catZh,catEn,pos]=card,name=t(zh,nameEn)
+ return `<article class="persona-card${personaCurrent===i?' current':''}">
+  <div class="persona-avatar"><img src="${refPath(0,id)}" alt="${esc(name)}" loading="lazy" style="width:${pos[0]*100}%;left:${pos[1]}%;top:${pos[2]}%"><span class="persona-cat">${esc(t(catZh,catEn))}</span>${personaCurrent===i?`<span class="persona-on">${t('当前人设','In use')}</span>`:''}</div>
+  <div class="persona-info"><strong>${esc(name)}</strong>
+   <div class="row">${btn('personaSimilar:'+i,t('做个类似的','Make similar'))}${btn('personaUse:'+i,t('用作人设','Use persona'),'primary')}</div>
+  </div></article>`
+}
+function personaSection(){
+ return `<section class="persona panel" aria-labelledby="persona-title">
+  <span class="persona-tag">${t('人设生成器','Persona generator')}</span>
+  <h2 id="persona-title">${t('造一个属于你的直播人设','Create a livestream persona of your own')}</h2>
+  <p class="persona-desc">${t('用一句话描述角色、上传一张参考图，或从模板出发——一张图，就是你的上场人设。','Describe the character in one sentence, upload a reference photo, or start from a template — one picture is all your next role needs.')}</p>
+  <div class="persona-form">
+   <input id="personaDesc" value="${esc(personaDesc)}" placeholder="${t('描述你想要的角色，例：赛博朋克风的深夜电台主播…','Describe your host, e.g. a cyberpunk late-night radio DJ…')}" aria-label="${t('角色描述','Character description')}">
+   ${btn('personaRef',t('上传参考图','Upload reference'))}${btn('personaMake',t('生成人设','Generate persona'),'primary')}
+   <input type="file" hidden data-persona-ref accept="image/png,image/jpeg,image/webp">
+  </div>
+  <div class="persona-meta">${personaRef.src?`<span class="persona-ref"><img src="${personaRef.src}" alt="${t('参考图缩略图','Reference thumbnail')}">${esc(personaRef.name)}${btn('personaRemove',t('移除','Remove'),'small')}</span>`:''}<small class="hint">${t('本地演示：AI 生成人设开发中，暂未接入，不会产生费用。','Demo only: AI persona generation is in development. Nothing is submitted, nothing is charged.')}</small></div>
+  <div class="persona-grid">${personaCards.map(personaCard).join('')}</div>
+ </section>`
+}
+async function personaUpload(files){
+ if(files.length!==1)return toast(t('请只选一张参考图。','Choose a single reference image.'))
+ const file=files[0]
+ try{
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10485760)throw Error()
+  const url=URL.createObjectURL(file)
+  try{
+   const src=await jpeg(url)
+   if(page!=='custom')return
+   personaRef={src,name:file.name};render()
+  }finally{URL.revokeObjectURL(url)}
+ }catch{toast(t('请使用 JPG、PNG 或 WebP 图片，单张不超过 10 MB。','Choose a JPG, PNG or WebP image up to 10 MB.'))}
+}
 function editor(){
  const custom=page==='custom',absent=missing().length
  const choose=custom?`<label class="pick dropzone" tabindex="0" role="button">
@@ -207,7 +255,7 @@ function editor(){
  <div class="choices">${slots()}</div>`
  const detail=library.enabled?t('生成同一位主播的 6 个角度。','Generate six views of one host.'):
  custom?t('本地预览用原图裁出 6 种构图，暂不生成新角度。','Local preview uses six crops of your photo. AI is off.'):t('本地预览使用模板原图，AI 换装与姿势合成暂未开启。','Local preview uses the original template. AI styling is off.')
- return `<section class="panel mix">${choose}
+ return `${custom?personaSection():''}<section class="panel mix">${choose}
  <div class="output-row"><span role="status" class="${!custom&&absent?'needed':'hint'}">${!custom&&absent?missingText():detail}</span>
  ${btn('make',icon('sheet')+actionName(),'primary launch')}</div></section>
  ${mine()}`
@@ -450,6 +498,23 @@ async function act(command){
  if(a==='pick'){go(cats[k]);return}
  if(a==='make')return review()
  if(a==='confirm')return generate()
+ if(a==='personaRef'){$('[data-persona-ref]')?.click();return}
+ if(a==='personaRemove'){personaRef={};render();return}
+ if(a==='personaMake'){
+  if(!$('#personaDesc')?.value.trim()&&!personaRef.src)return toast(t('先写一句角色描述或上传一张参考图。','Add a description or a reference photo first.'))
+  return toast(t('本地演示：AI 生成人设开发中，暂未接入，不会产生费用。','Demo only: AI persona generation is in development. Nothing is submitted, nothing is charged.'))
+ }
+ if(a==='personaUse'){
+  personaCurrent=Number(b)
+  render()
+  return toast(t(`演示口径：「${personaCards[personaCurrent][1]}」已标记为当前人设，仅保留在本页，不落库、不扣费。`,`Demo: "${personaCards[personaCurrent][2]}" is marked as the current persona in this page only. Nothing is saved or charged.`))
+ }
+ if(a==='personaSimilar'){
+  personaDesc=t(`想要一个类似「${personaCards[Number(b)][1]}」的直播人设：`,`A livestream persona similar to "${personaCards[Number(b)][2]}": `)
+  render()
+  $('#personaDesc')?.focus()
+  return toast(t('已填入示例描述。AI 生成功能开发中，暂未接入。','Example added. AI generation is in development, not connected yet.'))
+ }
  if(a==='removePhoto'){uploads={};uploadVersion++;render();return}
  if(a==='clear')f.values[k]=null
  if(a==='cell'){
@@ -490,12 +555,14 @@ document.addEventListener('click',async e=>{
 
 document.addEventListener('input',e=>{
  if(e.target.id==='outfitQuery'){outfitText=e.target.value;outfitPage=0;$('#outfitResults').innerHTML=outfitList()}
+ if(e.target.id==='personaDesc')personaDesc=e.target.value
 })
 document.addEventListener('keydown',e=>{
  if(e.target.matches('label.pick')&&[' ','Enter'].includes(e.key)){e.preventDefault();e.target.querySelector('input').click()}
 })
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-outfit-page]'))changeOutfitPage(Number(e.target.value))
+ if(e.target.matches('[data-persona-ref]')){personaUpload([...e.target.files]);e.target.value='';return}
  if(e.target.files?.length){upload([...e.target.files]);e.target.value=''}
 })
 for(const type of ['paste','drop','dragover'])document.addEventListener(type,e=>{
