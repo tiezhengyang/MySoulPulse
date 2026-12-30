@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="msp-scenarios.css">
 <link rel="stylesheet" href="msp-intro-polish.css">
 <script defer src="msp-gallery.js"></script>
-<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css"></head><body>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css?v=1229-j1"></head><body>
 <header class="topbar">
 <div class="brand-group"><a class="brand" href="intro-virtual-en.html"><img src="assets/logo-horizontal-pink.png" alt="MySoulPulse"></a>
 <button class="btn" type="button" id="download" aria-haspopup="dialog">Download</button></div>
@@ -190,4 +190,4 @@ const modal=document.getElementById('dl');
 document.getElementById('download').onclick=()=>modal.showModal();
 modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()};
 try{sessionStorage.setItem('msp-theme','real')}catch{}
-</script><script defer src="msp-nav.js"></script></body></html>
+</script><script defer src="msp-nav.js"></script><script defer src="msp-footer.js?v=1229-f1"></script></body></html>

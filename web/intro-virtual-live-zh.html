@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="virtual">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 虚拟直播 · MySoulPulse</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="msp-gallery.css"><script defer src="msp-scenarios.js"></script>
+<link rel="stylesheet" href="msp-scenarios.css">
+<link rel="stylesheet" href="msp-intro-polish.css">
+<script defer src="msp-gallery.js"></script>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css?v=1229-j1">
+<link rel="stylesheet" href="msp-vpurple.css?v=1228-p5">
+<style>/* T-MSP-VREC 之后的 T-MSP-PURPLE-1228（Yang 12-28 14:07 直令）：版式照 5 张参考图重做（见 msp-vpurple.css），
+   本块只保留主题色：三套主题变量全紫（styles.css 强调六变量 / msp-intro-polish msp-tone 系 / msp-nav brand-tone 系），
+   紫底白字用深紫 #6C3FE8 保对比度；导航当前类目胶囊用浅一档 #9E7BFF（≈5.5:1 过 AA）。 */
+html[data-theme="virtual"] {
+  --pink: #9E7BFF;
+  --pink-strong: #6C3FE8;
+  --pink-wash: rgba(158, 123, 255, 0.14);
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(108, 63, 232, 0.35);
+  --accent-line: rgba(158, 123, 255, 0.55);
+}
+:root { --msp-tone: #6C3FE8; --msp-title: #9E7BFF; --msp-on: #ffffff; }
+html[data-msp] { --brand-tone: #6C3FE8; --on-tone: #ffffff; }
+body #mspBar [aria-current=page] { color: #9E7BFF; }
+</style></head><body>
+<header class="topbar">
+<div class="brand-group"><a class="brand" href="index.html"><img src="assets/logo-horizontal-mintgreen.png" alt="MySoulPulse"></a>
+<button class="btn" type="button" id="download" aria-haspopup="dialog">下载</button></div>
+<nav class="topnav" aria-label="直播类别"><a href="intro-real-zh.html">AI真人直播</a><a href="index.html">AI虚拟录播</a><a href="intro-virtual-live-zh.html" aria-current="page">AI虚拟直播</a><a id="rolesNav" href="roles.html?lang=zh&amp;from=real#library">AI网红仓库</a></nav>
+<div class="topbar-right"><a class="globe" href="intro-virtual-live-en.html" hreflang="en" aria-label="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
+<a class="btn btn-primary" href="msp-studio-virtual-live.html">开始创作</a></div></header>
+<main>
+
+<!-- ① 首屏大圆角面板：左文案，右数字人预览 -->
+<section class="vp-hero" aria-labelledby="vp-hero-title">
+<div class="vp-hero-panel">
+  <div>
+    <h1 id="vp-hero-title">直播间里，<br><span class="accent">是随时陪伴你的实时互动的 AI 主播。</span></h1>
+    <p class="vp-desc">选择一位主播开始聊天，或新建你的专属虚拟主播。</p>
+    <div class="vp-cta"><button type="button" class="btn btn-primary" id="vp-hero-open">马上开播　→</button>
+    <button class="vp-cta-alt" type="button" id="vp-create-cta">定制我的主播</button></div>
+  </div>
+  <div class="vp-stage" aria-label="数字人预览">
+    <span class="vp-badge"><i></i>当前可预览形象</span>
+    <div class="vp-arrows"><button type="button" id="vp-prev" aria-label="上一位">‹</button><button type="button" id="vp-next" aria-label="下一位">›</button></div>
+    <video id="vp-vid" muted loop playsinline preload="metadata"></video>
+    <div class="vp-infobar"><span class="vp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="vp-who"><b id="vp-who-name"></b><small id="vp-who-intro"></small></span>
+      <a class="btn btn-primary btn-sm" href="msp-studio-virtual-live.html">进入对话</a></div>
+  </div>
+</div>
+</section>
+
+<!-- ③ 选角色：新建卡在最前，其余角色卡 -->
+<p class="vp-pick-head">选择一个人物开始聊天 或 <button type="button" id="vp-new-open">新建角色</button></p>
+<div class="vp-pick-grid" id="vp-pick-grid"></div>
+
+<!-- 页尾保留：时长套餐入口 + 常见问题（站点原有内容，不在五图范围内） -->
+<section class="landing-section scene-end" id="pricing"><div><span class="scene-label">MSP</span>
+    <h2>先看看镜头中的自己</h2>
+    <p>准备好一张有权使用的角色参考图，打开工作台检查构图。</p>
+    <a href="msp-studio-virtual-live.html">进入虚拟工作台 →</a><a href="pricing.html?theme=virtual&amp;lang=zh">查看时长套餐 →</a></div>
+    <div id="faq"><span class="scene-label">常见问题</span><details><summary>预览会自动开播吗？</summary><p>不会。点击开启预览后才会请求摄像头权限。演示片段仅供参考，实际效果以工作台状态为准。</p></details><details><summary>可以用哪种参考图？</summary><p>请使用自有或已获授权的角色图。支持 PNG、JPG 和 WebP，单张最大 10 MB。</p></details><details><summary>在哪里查看直播时长？</summary><p>登录后打开「我的账户」，查看套餐状态和可用时长。</p></details></div></section>
+</main>
+<footer class="msp-footer"><strong>MySoulPulse</strong><a href="pricing.html?theme=virtual&amp;lang=zh">定价</a><a href="login.html?theme=virtual">登录</a><a href="account.html?theme=virtual">我的账户</a></footer>
+<dialog id="dl" aria-labelledby="dl-title"><form method="dialog"><button class="btn" aria-label="关闭">✕</button></form>
+<h2 id="dl-title">桌面端下载</h2><h3>Windows 10 / 11 · x64</h3><p>安装包待发布，暂不可下载。</p><h3>macOS</h3><p>暂未提供客户端，请使用网页版。</p><p class="dl-note-p">桌面端与网页端使用同一个 MySoulPulse 账户；覆盖升级会保留你本机的角色素材和设置，具体迁移说明随版本发布。</p></dialog>
+
+<!-- ④ 创建新角色弹窗 -->
+<dialog id="vp-create" class="vp-dialog" aria-labelledby="vp-create-title">
+<div class="vp-dlg-head"><h2 id="vp-create-title">创建新角色</h2><button class="vp-dlg-close" type="button" data-close aria-label="关闭">✕</button></div>
+<div class="vp-create">
+  <figure class="vp-upload">
+    <label id="vp-upload-label"><input type="file" id="vp-photo" accept="image/*">
+      <span class="vp-plus" aria-hidden="true">＋</span><span class="vp-up-txt">上传照片</span>
+    </label>
+    <figcaption class="vp-upload-note">限使用自有版权或已获授权的图片</figcaption>
+  </figure>
+  <div>
+    <div class="vp-field"><div class="vp-lab"><b>名称</b><span class="vp-count"><span id="vp-name-n">0</span>/10</span></div>
+      <input id="vp-name" maxlength="10" placeholder="输入名称"></div>
+    <div class="vp-field"><div class="vp-lab"><b>角色描述</b><span class="vp-count"><span id="vp-desc-n">0</span>/5000</span></div>
+      <textarea id="vp-desc" maxlength="5000" placeholder="性别/年龄：角色的性别与年龄，如女生/24岁&#10;职业：角色的职业，如咨询师&#10;性格：角色的风格与气质，如活泼机灵&#10;语言风格：角色的说话风格，如幽默型"></textarea></div>
+    <div class="vp-field"><div class="vp-lab"><b>知识库<span class="vp-tag">演示</span></b></div>
+      <button class="vp-docbtn" type="button" id="vp-doc">⇪ 选择文档</button>
+      <input type="file" id="vp-doc-file" accept=".txt,.doc,.docx" hidden>
+      <p class="vp-hint" id="vp-doc-hint">支持 TXT / DOC / DOCX。本地演示只记录文件名，不会上传。</p></div>
+    <div class="vp-field"><div class="vp-lab"><b>音色</b></div>
+      <button class="vp-voicebtn" type="button" id="vp-voice-open" aria-haspopup="dialog"><span id="vp-voice-label">选择音色</span><span class="vp-chev" aria-hidden="true">›</span></button></div>
+    <button class="vp-submit" type="button" id="vp-submit">提交</button>
+    <p class="vp-formnote" id="vp-formnote" role="status"></p>
+  </div>
+</div>
+</dialog>
+
+<!-- ⑤ 选择音色弹窗 -->
+<dialog id="vp-voice" class="vp-dialog vp-voice" aria-labelledby="vp-voice-title">
+<div class="vp-dlg-head"><h2 id="vp-voice-title">选择音色</h2><button class="vp-dlg-close" type="button" data-close aria-label="关闭">✕</button></div>
+<div class="vp-tabs" role="group" aria-label="音色筛选">
+<button type="button" data-vtab="mine">我的</button>
+<button type="button" data-vtab="all" class="on">全部</button>
+<button type="button" data-vtab="m">男声</button>
+<button type="button" data-vtab="f">女声</button>
+</div>
+<div class="vp-vlist" id="vp-vlist"></div>
+<p class="vp-devnote"><span class="vp-tag">开发中</span>变声功能仍在开发：这里只做试听与选择的演示交互，不产生真实变声，也未选定供应商。</p>
+</dialog>
+
+<script>
+(()=>{
+'use strict'
+const $=s=>document.querySelector(s)
+const STUDIO='msp-studio-virtual-live.html'
+const CAT_NAME={daily:'日常陪伴',stage:'舞台与潮流',radio:'电台与二次元'}
+// 演示角色：P3 起素材=录播介绍页后 10 张（assets/virtual-preview 11~20，图+片段）；名字/介绍沿用本页原有文案，不新编
+const CAST=[
+ {id:'xiaoman',img:'11',t:'0:10',cat:'daily',name:'小满',intro:'轻声细语，陪你聊日常。',greet:'你来啦，今天过得怎么样？'},
+ {id:'atang',img:'12',t:'0:10',cat:'daily',name:'阿棠',intro:'爱笑的邻家姐姐，话里带糖。',greet:'坐这儿吧，慢慢说。'},
+ {id:'xingye',img:'13',t:'0:10',cat:'stage',name:'星野',intro:'舞台节奏担当，即刻响应。',greet:'今晚的舞台交给我。'},
+ {id:'roco',img:'14',t:'0:08',cat:'stage',name:'洛可',intro:'潮流穿搭敢试敢聊。',greet:'新造型想不想看？'},
+ {id:'wanfeng',img:'15',t:'0:10',cat:'radio',name:'晚风',intro:'深夜电台嗓，越聊越放松。',greet:'晚上好，点一首歌吧。'},
+ {id:'micha',img:'16',t:'0:30',cat:'radio',name:'米茶',intro:'二次元同好，歌单常新。',greet:'进来坐，我的歌单刚更新。'},
+ {id:'zhixia',img:'17',t:'0:10',cat:'daily',name:'温言',intro:'生活小能手，陪你把日子过顺。',greet:'晚饭后去散散步吧。'},
+ {id:'chengchuan',img:'18',t:'0:10',cat:'stage',name:'澄川',intro:'说唱与街舞，能量满格。',greet:'Beat 已经起了。'},
+ {id:'suri',img:'19',t:'0:09',cat:'radio',name:'苏芮',intro:'从老歌聊到新番。',greet:'下一首想听什么？',gridHide:true},
+ {id:'bailu',img:'20',t:'0:10',cat:'daily',name:'白露',intro:'安静倾听型，适合树洞时刻。',greet:'我在这儿，你说。'}]
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+
+// ── ① 预览区轮播 ──────────────────────────────────
+const vid=$('#vp-vid')
+let cur=0
+function showStage(i){
+ cur=(i+CAST.length)%CAST.length
+ const c=CAST[cur]
+ vid.src='assets/virtual-preview/'+c.img+'.mp4'
+ vid.poster='assets/virtual-preview/'+c.img+'.jpg'
+ vid.play().catch(()=>{})
+ $('#vp-who-name').textContent=c.name
+ $('#vp-who-intro').textContent=CAT_NAME[c.cat]+' · '+c.intro
+ $('#vp-who-intro').closest('.vp-infobar').querySelector('a').href=STUDIO+'?host='+c.img
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('#vp-pick-grid .vp-pickcard').forEach(card=>{
+  const img=card.querySelector('img')
+  const m=img&&img.getAttribute('src').match(/assets\/virtual-preview\/(1[1-9]|20)\.jpg/)
+  if(m)card.href=STUDIO+'?host='+m[1]
+ })
+})
+$('#vp-prev').onclick=()=>showStage(cur-1)
+$('#vp-next').onclick=()=>showStage(cur+1)
+showStage(0)
+
+// ── ③ 选角色网格（新建卡在最前；卡片外观对齐录播卡：画面+悬停播片段+时长） ──
+const pickGrid=$('#vp-pick-grid')
+pickGrid.insertAdjacentHTML('beforeend',CAST.filter(c=>!c.gridHide).map(c=>`<a class="vp-pickcard" href="${STUDIO}" aria-label="${esc(c.name)}，进入对话">
+<img loading="lazy" decoding="async" src="assets/virtual-preview/${c.img}.jpg" alt="">
+<video muted playsinline preload="none" data-src="assets/virtual-preview/${c.img}.mp4" aria-hidden="true"></video>
+<span class="vp-time">${c.t}</span>
+<figcaption><b>${esc(c.name)}</b><small>${esc(c.greet)}</small></figcaption></a>`).join(''))
+const newCard=document.createElement('button')
+newCard.type='button';newCard.className='vp-new';newCard.id='vp-new-card'
+newCard.innerHTML='<i aria-hidden="true">＋</i><b>新建角色</b>'
+pickGrid.prepend(newCard)
+
+// 悬停播片段：进入播放、离开停止，同时只播一个（口径对齐录播页 virtual-showcase.js）
+let hoverVid=null
+function stopHover(){
+ if(!hoverVid)return
+ const v=hoverVid;hoverVid=null
+ const card=v.closest('.vp-pickcard');if(card)card.classList.remove('is-playing')
+ v.pause();v.removeAttribute('src');v.load()
+}
+pickGrid.addEventListener('pointerenter',e=>{
+ if(e.pointerType!=='mouse')return
+ const card=e.target.closest('.vp-pickcard');if(!card)return
+ const v=card.querySelector('video');if(!v||hoverVid===v)return
+ stopHover()
+ hoverVid=v
+ v.addEventListener('playing',()=>{if(hoverVid===v)card.classList.add('is-playing')},{once:true})
+ v.addEventListener('ended',()=>{if(hoverVid===v)stopHover()},{once:true})
+ v.muted=true;v.src=v.dataset.src;v.play().catch(()=>{})
+},true)
+pickGrid.addEventListener('pointerleave',e=>{
+ const card=e.target.closest('.vp-pickcard')
+ if(card&&hoverVid&&card.contains(hoverVid))stopHover()
+},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHover()})
+
+// ── ④ 创建新角色弹窗 ──────────────────────────────
+const createDlg=$('#vp-create'),voiceDlg=$('#vp-voice')
+let photoUrl=null
+function openCreate(){photoUrl=null;$('#vp-name').value='';$('#vp-desc').value='';$('#vp-name-n').textContent='0';$('#vp-desc-n').textContent='0'
+ $('#vp-voice-label').textContent='选择音色';$('#vp-doc-hint').textContent='支持 TXT / DOC / DOCX。本地演示只记录文件名，不会上传。'
+ $('#vp-formnote').textContent='';$('#vp-formnote').classList.remove('ok')
+ const old=$('#vp-upload-label img');if(old)old.remove()
+ createDlg.showModal();$('#vp-name').focus()}
+const pickOpen=()=>openCreate()
+// T-MSP-VLIVE-1229 ①：「定制我的主播」改跳网红仓库自定义，不再开弹窗（其余 pickOpen 绑定零碰）
+$('#vp-create-cta').onclick=()=>{location.href='roles.html?lang=zh&from=virtual#custom'}
+$('#vp-new-open').onclick=pickOpen
+$('#vp-hero-open').onclick=pickOpen
+newCard.onclick=pickOpen
+$('#vp-name').oninput=e=>$('#vp-name-n').textContent=String(e.target.value.length)
+$('#vp-desc').oninput=e=>$('#vp-desc-n').textContent=String(e.target.value.length)
+$('#vp-photo').onchange=()=>{
+ const f=$('#vp-photo').files[0]
+ if(!f)return
+ if(!f.type.startsWith('image/')){$('#vp-formnote').textContent='请选择图片文件。';return}
+ if(f.size>10*1024*1024){$('#vp-formnote').textContent='图片超过 10 MB，请换一张。';return}
+ const reader=new FileReader()
+ reader.onload=()=>{photoUrl=reader.result
+  const lab=$('#vp-upload-label');const old=lab.querySelector('img');if(old)old.remove()
+  const img=document.createElement('img');img.src=reader.result;img.alt='已选照片预览';lab.append(img)
+  $('#vp-formnote').textContent=''}
+ reader.readAsDataURL(f)
+}
+$('#vp-doc').onclick=()=>$('#vp-doc-file').click()
+$('#vp-doc-file').onchange=()=>{const f=$('#vp-doc-file').files[0]
+ $('#vp-doc-hint').textContent=f?`已选择「${f.name}」（本地演示：只记录文件名，不会上传）`:'支持 TXT / DOC / DOCX。本地演示只记录文件名，不会上传。'}
+$('#vp-submit').onclick=()=>{
+ const name=$('#vp-name').value.trim(),desc=$('#vp-desc').value.trim()
+ const note=$('#vp-formnote');note.classList.remove('ok')
+ if(!photoUrl){note.textContent='请先上传一张角色照片。';return}
+ if(!name){note.textContent='请先填写角色名称。';return}
+ const line=(desc.split('\n').find(l=>l.trim())||'我的新角色').trim()
+ const card=document.createElement('a')
+ card.className='vp-pickcard';card.href=STUDIO;card.setAttribute('aria-label',name+'，进入对话')
+ card.innerHTML=`<img src="${photoUrl}" alt=""><figcaption><b>${esc(name)}</b><small>${esc(line.slice(0,26))}</small></figcaption>`
+ pickGrid.insertBefore(card,pickGrid.children[1]||null)
+ note.classList.add('ok');note.textContent='已在本页创建（本地演示：素材不上传、不扣款）'
+ setTimeout(()=>createDlg.close(),700)
+}
+
+// ── ⑤ 选择音色弹窗（试听为合成提示音占位） ─────────
+const VOICES=[
+ {id:'azhe',name:'阿哲',desc:'清亮男声',g:'m',hz:210},
+ {id:'xiangbei',name:'向北',desc:'低沉男声',g:'m',hz:132},
+ {id:'nanzhi',name:'南枝',desc:'温柔女声',g:'f',hz:330,mine:true},
+ {id:'qingyue',name:'清越',desc:'明朗女声',g:'f',hz:372},
+ {id:'luochuan',name:'洛川',desc:'少年音',g:'m',hz:252},
+ {id:'wanqing',name:'晚晴',desc:'治愈女声',g:'f',hz:296,mine:true}]
+let vTab='all',pickedId=null,ac=null,timer=null,playingId=null
+function stopPlay(){
+ if(timer){clearInterval(timer);timer=null}
+ if(ac){ac.close().catch(()=>{});ac=null}
+ playingId=null
+ document.querySelectorAll('.vp-play').forEach(b=>{b.textContent='▶';b.setAttribute('aria-pressed','false')})
+}
+function renderVoices(){
+ const list=VOICES.filter(v=>vTab==='all'||(vTab==='mine'?v.mine:v.g===vTab))
+ $('#vp-vlist').innerHTML=list.map(v=>`<div class="vp-vrow${v.id===pickedId?' picked':''}">
+<button class="vp-play" type="button" data-play="${v.id}" aria-pressed="false" aria-label="试听 ${esc(v.name)}">▶</button>
+<span class="vp-vwho"><b>${esc(v.name)}</b><small>${esc(v.desc)}${v.mine?' · 我的':''}</small></span>
+<button class="vp-pick" type="button" data-pick="${v.id}">${v.id===pickedId?'已选':'选择'}</button></div>`).join('')
+}
+document.querySelectorAll('.vp-tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.vp-tabs button').forEach(x=>x.classList.toggle('on',x===b))
+ vTab=b.dataset.vtab;stopPlay();renderVoices()
+})
+$('#vp-vlist').onclick=e=>{
+ const pb=e.target.closest('[data-play]'),kb=e.target.closest('[data-pick]')
+ if(pb){
+  const v=VOICES.find(x=>x.id===pb.dataset.play)
+  if(playingId===v.id){stopPlay();return}
+  stopPlay();playingId=v.id;pb.textContent='■';pb.setAttribute('aria-pressed','true')
+  ac=new(window.AudioContext||window.webkitAudioContext)()
+  const seq=[1,1.19,0.9,1.5,1.19];let i=0
+  const step=()=>{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain()
+   o.type=v.g==='m'?'triangle':'sine';o.frequency.setValueAtTime(v.hz*seq[i%seq.length],t)
+   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3)
+   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.32);i++}
+  step();timer=setInterval(step,360)
+ }
+ if(kb){pickedId=kb.dataset.pick;renderVoices()
+  const v=VOICES.find(x=>x.id===pickedId)
+  $('#vp-voice-label').textContent=v.name+' · '+v.desc
+  stopPlay();setTimeout(()=>voiceDlg.close(),250)}
+}
+$('#vp-voice-open').onclick=()=>{renderVoices();voiceDlg.showModal()}
+voiceDlg.addEventListener('close',stopPlay)
+renderVoices()
+
+// 弹窗通用关闭
+;[createDlg,voiceDlg].forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}))
+
+// ── 桌面端下载弹窗（页面原有） ─────────────────────
+const modal=document.getElementById('dl')
+document.getElementById('download').onclick=()=>modal.showModal()
+modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()}
+// T-MSP-VLIVE-1229 ⑥：共用导航按主题现算「开始创作」指向（msp-nav.js 零碰），
+// 页内观察器在每次导航重绘后把本页该链接指回新台；其他页面不加载本段代码，不受影响
+const navBar=document.querySelector('body>header')
+new MutationObserver(()=>{const a=navBar.querySelector('#create-entry');if(a&&a.getAttribute('href')!=='msp-studio-virtual-live.html')a.setAttribute('href','msp-studio-virtual-live.html')}).observe(navBar,{childList:true})
+try{sessionStorage.setItem('msp-theme','real')}catch{}
+})()
+</script><script defer src="msp-nav.js"></script><script defer src="msp-footer.js?v=1229-f1"></script></body></html>

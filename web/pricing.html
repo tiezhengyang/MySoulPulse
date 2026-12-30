@@ -1,11 +1,5 @@
 <!DOCTYPE html>
-<!-- MySoulPulse 定价页（SYNC-C-1222 · ALI-1224 一次性付款展示 · 顶栏修订2 Yang 12-24）· 本地静态页面。内容承已过 Critiquito 的设计稿（后续批-1222/pricing.html 20:47 版，原件只读未动），样式接本工程项目体系。
-     类别待定（待 Yang）：本页归虚拟/真人哪一类未定，现随站默认虚拟绿演示态；顶栏两项切换即整页随主题单色。
-     顶栏修订2+3+4（Yang 12-24 · PM 分派）：①左侧单 logo（新 class .brand-logo-single，不沿用旧双色类，默认绿色，real 态页内脚本换粉，脚本未跑/缺 data-theme 也只显示绿）；②logo 右侧「下载」钮=可点 <button>，点击在当前页弹出「桌面端下载」弹窗（内容=首页底部下载区同款、剔除回链；关闭=✕/Esc/遮罩；条目待发布不可点，零下载链接，不做页内滚动/跳锚）；③导航两项绝对居中（12:38 终版路径表）：中文态 AI真人直播→intro-real-zh.html、AI虚拟直播→index.html（index 本体=虚拟介绍页），英文态→intro-real-en.html / intro-virtual-en.html，≤719px 改两行；④地球图标钮真实切换整页中英文（已落地保留=超出「本轮不做整页翻译」最低要求，无下拉）；⑤「开始创作」=主题 real→msp-studio-real.html、虚拟→msp-studio-virtual.html，英文态加 ?lang=en（Yang 12:5x 修订，O记文件）。改动只落本页 HTML（内联 style+脚本），styles.css 零改动。
-     支付口径（Yang 19:22 新链接 + 19:30/19:36/19:49/19:57/10:38 更正 + 12-24 语言钮改真，唯一基准=05 号文 V2.1）：
-     中文语境=人民币 30 天档 Plus ¥199/Pro ¥599/Max ¥999+加油包 ¥159（价格=Yang 原话逐字符），按钮接通前态「支付宝支付（接入中）」零链接零二维码（05 §2.3）；12 个月档中文态=新建展示价签 ¥179/¥539/¥899、按钮不可点、标「暂未开通」，中文态全页无「按月扣/订阅」字样（05 §2.4）；
-     英文语境=美元/PayPal（$29/$79/$149 + 包年 $24.9/$70.9/$139.9）：四枚 30 天直链 Yang 四 PayPal 一一对应、源码各恰 1 处、运行时按语言摘/挂（中文态全摘 href=PayPal 仅英文可用，Yang 红线+PM 12-24 裁定「次视图不替换」）；包年未获订阅链接→包年按钮任何语言均不跳转、不编链、不借 30 天链接。
-     币种随语言（PM 裁定「币种随语言」落地）：语言钮=唯一币种入口（zh⇄RMB、en⇄USD 双向可达）；旧深链兼容 ?cur=usd→英文视图、?cur=rmb→中文视图、?period=y12 单独出现→英文包年。 -->
+<!-- MySoulPulse 定价页：以美元为基准，一次性购买 30 天，手动续费；支付仅本地模拟。 -->
 <html lang="zh-CN" data-theme="virtual">
 <head>
 <meta charset="UTF-8">
@@ -33,6 +27,8 @@
 .plan-buy[data-pending="1"], .booster-buy[data-pending="1"] { opacity: .72; cursor: pointer; }
 .plan-buy[data-pending="1"]:hover, .booster-buy[data-pending="1"]:hover { filter: brightness(1.08); }
 .plan-buy[data-pending="1"]:focus-visible, .booster-buy[data-pending="1"]:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* R1-P2①：中文态接通档按钮（无 href 的 a）键盘焦点可见 */
+a.plan-buy[data-sku]:focus-visible, #booster-buy[data-sku]:focus-visible { outline: 2px solid var(--accent, #4aa3ff); outline-offset: 2px; }
 /* .segmented 公共样式 display:inline-flex 会压过 hidden 属性，这里显式补位 */
 .segmented[hidden] { display: none; }
 /* 修订3：桌面端下载弹窗（当前页弹出，不滚动不跳锚；关闭=✕/Esc/遮罩） */
@@ -44,8 +40,12 @@
 .dl-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
 .dl-modal-note { margin-top: 14px; }
 @media (max-width: 719px) { .dl-modal-grid { grid-template-columns: 1fr; } }
+/* STYLE-2214 包B：宽栏对齐录播（页内变量，不引入 msp-intro-polish.css）+ 支付/加油包按钮圆角矩形（颜色、通栏、文字、支付去向零动） */
+:root { --msp-width: 1480px; --msp-space: clamp(20px, 4vw, 68px); }
+main { max-width: none; width: min(92%, calc(var(--msp-width) - 2 * var(--msp-space))); margin-left: auto; margin-right: auto; padding: 24px 0 64px; }
+.plan-buy, .booster-buy { border-radius: 13px; min-height: 52px; }
 </style>
-<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css"></head>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css?v=1229-j1"><link rel="stylesheet" href="msp-billing.css?v=1230-t1"></head>
 <body>
 
 <header class="topbar">
@@ -58,7 +58,7 @@
   <!-- 修订4：导航两项=类别介绍页链接（介绍页由缺陷修复师新建，14:30 交付候其落盘） -->
   <nav class="topnav" aria-label="主导航" data-i18n-aria="nav-aria">
     <a href="intro-real-zh.html" data-i18n="nav-real" data-i18n-href="nav-real-href">AI真人直播</a>
-    <a href="index.html" data-i18n="nav-virtual" data-i18n-href="nav-virtual-href">AI虚拟直播</a>
+    <a href="index.html" data-i18n="nav-virtual" data-i18n-href="nav-virtual-href">AI虚拟录播</a>
   <a id="rolesNav" href="roles.html?lang=zh&amp;from=virtual#library">AI网红仓库</a></nav>
   <div class="topbar-right">
     <!-- 队列五（PM 12-24）：中文定价页右上角账户入口，指向缺陷修复师三页之登录页（其 17:30 后交付，点击通测候其页面落盘）；注册页 register.html 由登录页内转 -->
@@ -85,48 +85,43 @@
   <section class="panel" id="plans" aria-labelledby="pl-title">
     <div class="page-hero">
       <h1 id="pl-title" data-i18n="plan-title">升级你的套餐</h1>
-      <p class="sub" data-i18n="plan-sub">所选时长用完不停机，随用随充，账单清清楚楚。</p>
+      <p class="sub" data-i18n="plan-sub">额度用完即停，可购买加油包或升级到更高档套餐。</p>
     </div>
-
-    <div class="segmented billing-toggle period-toggle" role="radiogroup" aria-label="购买周期" data-i18n-aria="period-aria" style="margin-top:18px;">
-      <button class="seg active" role="radio" aria-checked="true" type="button" data-period="m30" data-i18n="p-m30">30 天</button>
-      <button class="seg" role="radio" aria-checked="false" type="button" data-period="y12" data-i18n="p-y12">12 个月</button>
-    </div>
-    <p class="fineprint" id="billing-fineprint" style="margin-top:12px;">人民币 30 天档一次性支付 · 不自动续费；12 个月档暂未开通</p>
-    <p class="fineprint" id="rmb-pay-note" style="margin-top:6px;">支付宝一次性支付接入中：按钮现为预览态，正式开通后即可下单；想立即购买可点右上角地球图标切英文（美元 · PayPal）。</p>
+    <p class="fineprint" id="billing-fineprint" style="margin-top:12px;">基准货币：美元（USD）· 一次性购买 30 天 · 到期后手动续费</p>
+    <p class="fineprint" id="rmb-pay-note" aria-live="polite" style="margin-top:6px;">本页为本地演示支付，不会真的扣钱。中文如需人民币结算，下单后按当时汇率换汇；当前本地模拟按美元记录。</p>
 
     <div class="plans" aria-label="套餐" data-i18n-aria="plans-aria">
-      <article class="plan" data-monthly="$29" data-annual="$24.9" data-rmb="¥199" data-rmb-annual="¥179">
+      <article class="plan" data-monthly="$29" data-rmb="¥199">
         <div class="plan-head"><h3>Plus</h3></div>
-        <div class="price"><span class="now">¥199</span><span class="per">/ 30 天</span></div>
+        <div class="price"><span class="now">$29</span><span class="per">/ 30 天</span></div>
         <ul>
           <li data-i18n="li-h2">每月含 2 小时直播时长</li>
           <li data-i18n="li-transform">实时形象变身，摄像头前即刻上岗</li>
           <li data-i18n="li-seconds">按服务器时间精确计秒，不多扣一分钟</li>
           <li data-i18n="li-nocap">单场直播时长不设上限</li>
-          <li data-i18n="li-valid30">时长自购买起 30 天内有效</li>
+          <li data-i18n="li-valid30">一次性购买 30 天；未用完的积分到期不清零</li>
           <li data-i18n="li-watermark">可选（即将上线）：完成身份核验后可去除「AI 生成」水印</li>
         </ul>
-        <a class="btn btn-ghost plan-buy" href="https://www.paypal.com/ncp/payment/7ZDH444VBJ344" data-label-en="Get Plus">开通 Plus</a>
+        <a class="btn btn-ghost plan-buy" role="button" tabindex="0" data-label-en="Get Plus" data-sku="plus-30">开通 Plus</a>
       </article>
 
-      <article class="plan popular" data-monthly="$79" data-annual="$70.9" data-rmb="¥599" data-rmb-annual="¥539">
+      <article class="plan popular" data-monthly="$79" data-rmb="¥599">
         <div class="plan-head"><h3>Pro</h3><span class="badge" data-i18n="badge-popular">最受欢迎</span></div>
-        <div class="price"><span class="now">¥599</span><span class="per">/ 30 天</span></div>
+        <div class="price"><span class="now">$79</span><span class="per">/ 30 天</span></div>
         <ul>
           <li data-i18n="li-h6">每月含 6 小时直播时长</li>
           <li data-i18n="li-transform">实时形象变身，摄像头前即刻上岗</li>
           <li data-i18n="li-seconds">按服务器时间精确计秒，不多扣一分钟</li>
           <li data-i18n="li-nocap">单场直播时长不设上限</li>
-          <li data-i18n="li-valid30">时长自购买起 30 天内有效</li>
+          <li data-i18n="li-valid30">一次性购买 30 天；未用完的积分到期不清零</li>
           <li data-i18n="li-watermark">可选（即将上线）：完成身份核验后可去除「AI 生成」水印</li>
         </ul>
-        <a class="btn btn-primary plan-buy" href="https://www.paypal.com/ncp/payment/TTS35Z7ZFX3S8" data-label-en="Upgrade to Pro">升级 Pro</a>
+        <a class="btn btn-primary plan-buy" role="button" tabindex="0" data-label-en="Upgrade to Pro" data-sku="pro-30">升级 Pro</a>
       </article>
 
-      <article class="plan" data-monthly="$149" data-annual="$139.9" data-rmb="¥999" data-rmb-annual="¥899">
+      <article class="plan" data-monthly="$149" data-rmb="¥999">
         <div class="plan-head"><h3>Max</h3><span class="badge" data-i18n="badge-value">最划算</span></div>
-        <div class="price"><span class="now">¥999</span><span class="per">/ 30 天</span></div>
+        <div class="price"><span class="now">$149</span><span class="per">/ 30 天</span></div>
         <ul>
           <li data-i18n="li-h12">每月含 12 小时直播时长</li>
           <li data-i18n="li-transform">实时形象变身，摄像头前即刻上岗</li>
@@ -135,18 +130,18 @@
           <li data-i18n="li-lowest">每小时成本最低</li>
           <li data-i18n="li-watermark">可选（即将上线）：完成身份核验后可去除「AI 生成」水印</li>
         </ul>
-        <a class="btn btn-ghost plan-buy" href="https://www.paypal.com/ncp/payment/D5RDQCF3MJVCQ" data-label-en="Go Max">直接上 Max</a>
+        <a class="btn btn-ghost plan-buy" role="button" tabindex="0" data-label-en="Go Max" data-sku="max-30">直接上 Max</a>
       </article>
     </div>
   </section>
 
-  <!-- ═══════════ 时长加油包（同一卡：中文=¥159 对接中 / 英文=$19 直链 PayPal；不参与包年） ═══════════ -->
+  <!-- 加油包 -->
   <section class="card note-card" aria-label="时长加油包" data-i18n-aria="booster-aria">
     <div>
       <h4 data-i18n="b-title">直播不断档 · 1 小时加油包</h4>
-      <p class="muted"><span data-i18n="b-pre">一次性 </span><span id="booster-price">¥159</span><span data-i18n="b-post">，购入时长永不过期，未用完自动结转到下一单。</span></p>
+      <p class="muted"><span data-i18n="b-pre">一次性 </span><span id="booster-price">$19</span><span data-i18n="b-post">，购入后未用完的积分保留，到期不清零。</span></p>
     </div>
-    <a class="btn btn-primary booster-buy" id="booster-buy" href="https://www.paypal.com/ncp/payment/U7C2P5ECTVL42" data-label-en="Buy Booster">购买加油包</a>
+    <a class="btn btn-primary booster-buy" id="booster-buy" role="button" tabindex="0" data-label-en="Buy Booster" data-sku="booster">购买加油包</a>
   </section>
 
   <p class="fineprint" data-i18n="terms">购买即表示同意《服务条款》与《退款及取消政策》。支付经由合作支付机构的安全托管页完成，卡片信息不经过 MySoulPulse 服务器。</p>
@@ -160,8 +155,8 @@
       <details><summary data-i18n="faq-s1">直播时长是怎么计的？</summary><p data-i18n="faq-p1">开播才计时长，按服务器时间精确到秒。画质档位不同，消耗速度不同：标准与高清档计速一致，极速档更慢，具体在开播前的界面里可见。</p></details>
       <details><summary data-i18n="faq-s2">我的支付信息安全吗？</summary><p data-i18n="faq-p2">支付在合作支付机构的安全托管页完成，卡号等敏感信息不会到达 MySoulPulse 的服务器。</p></details>
       <details><summary data-i18n="faq-s3">付费前能先试试吗？</summary><p data-i18n="faq-p3">可以。直播工作台可先体验形象变身（当前为预览态演示，实际效果以正式版为准），再决定升级哪一档。</p></details>
-      <details><summary data-i18n="faq-s4">会自动续费扣款吗？</summary><p data-i18n="faq-p4">30 天档为一次性买断，到期不自动扣款，想用再手动续；12 个月档暂未开通。</p></details>
-      <details><summary data-i18n="faq-s5">没用完的时长怎么办？</summary><p data-i18n="faq-p5">套餐时长自购买起 30 天内有效；加油包购入时长不过期、自动结转。</p></details>
+      <details><summary data-i18n="faq-s4">到期后如何续费？</summary><p data-i18n="faq-p4">每次购买 30 天，只需一次性支付。到期前会提醒你手动续费，不会自动扣费；剩余积分不会清零。</p></details>
+      <details><summary data-i18n="faq-s5">没用完的积分怎么办？</summary><p data-i18n="faq-p5">未用完的积分在 30 天到期后仍会保留，续费后可以继续使用。积分用到 90% 时会提示充值；积分用完即停，可购买加油包或升级套餐。</p></details>
       <details><summary data-i18n="faq-s6">能退款吗？</summary><p data-i18n="faq-p6">支持按《退款及取消政策》申请，符合条件原路退回。</p></details>
     </div>
   </section>
@@ -205,13 +200,8 @@
 
 <script src="app.js"></script>
 <script>
-/* 语言+周期视图（修订2④ · 基准=05 号文 V2.1 · Yang 12-24「地球钮真实切换整页中英文」）：
-   默认中文=人民币：30 天档 ¥199/¥599/¥999+加油包 ¥159（Yang 价逐字符），按钮接通前态「支付宝支付（接入中）」零链接零二维码（05 §2.3）；
-   中文 12 个月档=新建展示价签 ¥179/¥539/¥899、按钮不可点、标「暂未开通」，全页无「按月扣/订阅」字样（05 §2.4）；
-   英文=美元/PayPal：四枚 30 天直链回挂（源码各恰 1 处，中文态运行时摘 href=PayPal 仅英文可用），包年任何语言均不跳转不编链；
-   币种随语言（PM 裁定）：zh⇄RMB、en⇄USD，语言钮=双向唯一入口；深链兼容 ?lang=en|zh、?cur=usd|rmb、?period=y12（单独出现→英文包年）。 */
+/* 语言切换：两种语言均以美元展示，仅提供一种 30 天周期。 */
 (function () {
-  var periodSegs = document.querySelectorAll(".period-toggle .seg");
   var fineprint = document.getElementById("billing-fineprint");
   var rmbNote = document.getElementById("rmb-pay-note");
   var plans = document.querySelectorAll(".plan[data-monthly]");
@@ -222,7 +212,7 @@
   /* 双语词典 [中文, English] */
   var I18N = {
     "page-title": ["定价 · MySoulPulse", "Pricing · MySoulPulse"],
-    "nav-aria": ["主导航", "Main navigation"], "nav-real": ["AI真人直播", "AI Live"], "nav-virtual": ["AI虚拟直播", "AI Virtual"],
+    "nav-aria": ["主导航", "Main navigation"], "nav-real": ["AI真人直播", "AI Live"], "nav-virtual": ["AI虚拟录播", "AI Virtual Recorded"],
     "nav-real-href": ["intro-real-zh.html", "intro-real-en.html"], "nav-virtual-href": ["index.html", "intro-virtual-en.html"],
     /* MSP-P1-1224a：补 9 个权益键（zh=页内原文零改动；en=等义直译，不加承诺） */
     "li-h2": ["每月含 2 小时直播时长", "Includes 2 hours of livestream time per month"],
@@ -231,22 +221,20 @@
     "li-transform": ["实时形象变身，摄像头前即刻上岗", "Real-time avatar transformation — go live instantly in front of your camera"],
     "li-seconds": ["按服务器时间精确计秒，不多扣一分钟", "Counted by the second on server time, never a minute overcharged"],
     "li-nocap": ["单场直播时长不设上限", "No per-session time limit"],
-    "li-valid30": ["时长自购买起 30 天内有效", "Time valid for 30 days from purchase"],
+    "li-valid30": ["一次性购买 30 天；未用完的积分到期不清零", "One-time 30-day purchase; unused credits are kept after expiry"],
     "li-watermark": ["可选（即将上线）：完成身份核验后可去除「AI 生成」水印", "Optional (coming soon): remove the “AI-generated” watermark after identity verification"],
     "li-lowest": ["每小时成本最低", "Lowest cost per hour"],
     "dl": ["下载", "Download"], "dl-tip": ["Windows 正式安装包尚未发布，暂不可下载", "Windows installer not released yet — stay tuned"],
     "acc": ["登录 / 注册", "Sign in / Sign up"], "create": ["开始创作", "Start creating"],
     "globe-aria": ["切换到英文", "Switch to Chinese"], "globe-tip": ["Switch to English", "切换回中文"],
     "plan-title": ["升级你的套餐", "Choose your plan"],
-    "plan-sub": ["所选时长用完不停机，随用随充，账单清清楚楚。", "Run out of hours without going off-air — top up anytime, bills stay clear."],
-    "period-aria": ["购买周期", "Purchase period"], "p-m30": ["30 天", "30 days"], "p-y12": ["12 个月", "12 months"],
-    "fp": ["人民币 30 天档一次性支付 · 不自动续费；12 个月档暂未开通", "One-time payment per 30-day plan · no auto-renewal; 12-month plans are not open yet"],
+    "plan-sub": ["额度用完即停，可购买加油包或升级到更高档套餐。", "Usage stops when your balance runs out. Buy a booster or upgrade to a higher plan."],
+    "fp": ["基准货币：美元（USD）· 一次性购买 30 天 · 到期后手动续费", "Base currency: US dollars (USD) · One-time 30-day purchase · Manual renewal at expiry"],
     "plans-aria": ["套餐", "Plans"], "badge-popular": ["最受欢迎", "Most popular"], "badge-value": ["最划算", "Best value"],
     "per-m30": ["/ 30 天", "/ 30 days"], "per-y12": ["/ 月 · 暂未开通", "/ mo · not open yet"], "per-y12-usd": ["/ 月 · 暂未开通", "/ mo · not available yet"],
-    "buy-alipay": ["支付宝支付（接入中）", "Alipay (coming soon)"], "buy-notopen": ["暂未开通", "Not available yet"],
     "booster-aria": ["时长加油包", "Time booster"],
     "b-title": ["直播不断档 · 1 小时加油包", "Never go off-air · 1-hour booster"],
-    "b-pre": ["一次性 ", "One-time "], "b-post": ["，购入时长永不过期，未用完自动结转到下一单。", " — purchased hours never expire, and unused time rolls over to your next order."],
+    "b-post": ["，购入后未用完的积分保留，到期不清零。", " — unused credits are kept and do not reset at expiry."],
     "terms": ["购买即表示同意《服务条款》与《退款及取消政策》。支付经由合作支付机构的安全托管页完成，卡片信息不经过 MySoulPulse 服务器。",
       "By purchasing you agree to the Terms of Service and the Refund & Cancellation Policy. Payment completes on our payment provider's secure hosted page; card details never pass through MySoulPulse servers."],
     "faq-title": ["定价常见问题", "Pricing FAQ"],
@@ -256,10 +244,10 @@
     "faq-p2": ["支付在合作支付机构的安全托管页完成，卡号等敏感信息不会到达 MySoulPulse 的服务器。", "Payments complete on our payment provider's secure hosted page, so card numbers and other sensitive details never reach MySoulPulse servers."],
     "faq-s3": ["付费前能先试试吗？", "Can I try before paying?"],
     "faq-p3": ["可以。直播工作台可先体验形象变身（当前为预览态演示，实际效果以正式版为准），再决定升级哪一档。", "Yes. The livestream workbench lets you try avatar transformation now (currently a preview; final results ship with the official version), then decide which plan fits."],
-    "faq-s4": ["会自动续费扣款吗？", "Will it auto-renew?"],
-    "faq-p4": ["30 天档为一次性买断，到期不自动扣款，想用再手动续；12 个月档暂未开通。", "The 30-day plan is a one-time purchase with no automatic charges at expiry; renew manually whenever you like. 12-month plans are not open yet."],
-    "faq-s5": ["没用完的时长怎么办？", "What about unused hours?"],
-    "faq-p5": ["套餐时长自购买起 30 天内有效；加油包购入时长不过期、自动结转。", "Plan hours stay valid for 30 days from purchase; booster hours never expire and roll over automatically."],
+    "faq-s4": ["到期后如何续费？", "How do I renew when my time expires?"],
+    "faq-p4": ["每次购买 30 天，只需一次性支付。到期前会提醒你手动续费，不会自动扣费；剩余积分不会清零。", "Each purchase is a one-time payment for 30 days. We remind you to renew manually before expiry. No automatic charges; unused credits are kept."],
+    "faq-s5": ["没用完的积分怎么办？", "What happens to unused credits?"],
+    "faq-p5": ["未用完的积分在 30 天到期后仍会保留，续费后可以继续使用。积分用到 90% 时会提示充值；积分用完即停，可购买加油包或升级套餐。", "Unused credits remain available after 30 days and carry over when you renew. You will be reminded to recharge at 90% usage. When credits run out, usage stops until you buy a booster or upgrade."],
     "faq-s6": ["能退款吗？", "Can I get a refund?"],
     "faq-p6": ["支持按《退款及取消政策》申请，符合条件原路退回。", "Refunds follow the Refund & Cancellation Policy; eligible orders return via the original payment method."],
     "foot-sub": ["你的实时直播分身。", "Your real-time livestream avatar."],
@@ -274,23 +262,13 @@
     "dlm-note-p": ["桌面端与网页端使用同一个 MySoulPulse 账户；覆盖升级会保留你本机的角色素材和设置，具体迁移说明随版本发布。", "Desktop and web share one MySoulPulse account; upgrading in place keeps your local character assets and settings, with migration notes shipping per release."]
   };
   function L(key) { var e = I18N[key]; if (!e) return ""; return (lang === "en" ? e[1] : e[0]) || e[1] || e[0] || ""; }
-  /* 真 PayPal 链接运行时暂存（源码每条只出现一次；中文态摘 href、英文态回挂） */
-  var payUrls = [];
-  for (var z = 0; z < buys.length; z++) payUrls.push(buys[z].getAttribute("href") || "");
-  var lang = "zh", period = "m30";
+  var lang = "zh";
   try {
     var q = new URLSearchParams(location.search);
-    if (q.get("lang") === "en" || q.get("cur") === "usd" || q.get("period") === "y12") lang = "en";
-    if (q.get("lang") === "zh" || q.get("cur") === "rmb") lang = "zh";
-    if (q.get("period") === "y12") period = "y12";
-    if (!q.get("lang") && !q.get("cur") && q.get("period") !== "y12") { var s = sessionStorage.getItem("msp-lang"); if (s === "en" || s === "zh") lang = s; }
-  } catch (e) { /* 默认 zh/m30 */ }
-  function setBuy(el, hrefOn, idx, label) {
-    if (!el) return;
-    el.textContent = label;
-    if (hrefOn) { el.removeAttribute("data-pending"); el.removeAttribute("aria-disabled"); el.setAttribute("href", payUrls[idx]); }
-    else { el.setAttribute("data-pending", "1"); el.setAttribute("aria-disabled", "true"); el.removeAttribute("href"); }
-  }
+    if (q.get("lang") === "en" || q.get("cur") === "usd") lang = "en";
+    if (q.get("lang") === "zh") lang = "zh";
+    if (!q.get("lang") && q.get("cur") !== "usd") { var s = sessionStorage.getItem("msp-lang"); if (s === "en" || s === "zh") lang = s; }
+  } catch (e) { /* 默认 zh */ }
   function render() {
     document.documentElement.setAttribute("lang", lang === "en" ? "en" : "zh-CN");
     document.title = L("page-title");
@@ -299,47 +277,50 @@
     document.querySelectorAll("[data-i18n-href]").forEach(function (el) { el.setAttribute("href", L(el.getAttribute("data-i18n-href"))); });
     document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { var v = L(el.getAttribute("data-i18n-aria")); if (v) el.setAttribute("aria-label", v); });
     document.querySelectorAll("[data-i18n-title]").forEach(function (el) { var v = L(el.getAttribute("data-i18n-title")); if (v) el.setAttribute("title", v); });
-    for (var k = 0; k < periodSegs.length; k++) {
-      var pon = periodSegs[k].getAttribute("data-period") === period;
-      periodSegs[k].classList.toggle("active", pon);
-      periodSegs[k].setAttribute("aria-checked", pon ? "true" : "false");
-    }
     var en = lang === "en";
     const rnav=document.getElementById("rolesNav");
     rnav.textContent=en?"AI Influencer Library":"AI网红仓库";rnav.href="roles.html?lang="+lang+"&from="+document.documentElement.dataset.theme+"#library";document.querySelector(".brand").href=en?"intro-virtual-en.html":"index.html";
-    rmbNote.hidden = !en ? false : true;
+    rmbNote.hidden = false;
+    rmbNote.textContent = en ? "Local simulated payments only. No real charges." : RMB_NOTE_DEFAULT;
     fineprint.textContent = L("fp");
+    var skuPlans = { "plus-30": "Plus", "pro-30": "Pro", "max-30": "Max" };
     for (var j = 0; j < plans.length; j++) {
       var p = plans[j], buy = p.querySelector(".plan-buy");
-      if (!en) {
-        p.querySelector(".now").textContent = p.getAttribute(period === "y12" ? "data-rmb-annual" : "data-rmb");
-        p.querySelector(".per").textContent = period === "y12" ? L("per-y12") : L("per-m30");
-        setBuy(buy, false, j, period === "y12" ? L("buy-notopen") : L("buy-alipay"));
-      } else {
-        var annual = period === "y12";
-        p.querySelector(".now").textContent = p.getAttribute(annual ? "data-annual" : "data-monthly");
-        p.querySelector(".per").textContent = annual ? L("per-y12-usd") : L("per-m30");
-        setBuy(buy, !annual, j, annual ? L("buy-notopen") : (buy.getAttribute("data-label-en") || buy.textContent));
-      }
+      p.querySelector(".now").textContent = p.getAttribute("data-monthly");
+      p.querySelector(".per").textContent = L("per-m30");
+      buy.removeAttribute("href");
+      buy.removeAttribute("data-pending");
+      buy.removeAttribute("aria-disabled");
+      buy.setAttribute("tabindex", "0");
+      buy.setAttribute("role", "button");
+      var sku = buy.getAttribute("data-sku");
+      buy.textContent = (en ? "Simulate purchase · " : "模拟购买 ") + skuPlans[sku];
     }
-    boosterPrice.textContent = en ? "$19.00" : "¥159";
+    boosterPrice.textContent = "$19";
     /* 开始创作=随主题换目标（12:5x 修订，O记 studio 页）：real→msp-studio-real / 虚拟→msp-studio-virtual，英文加 ?lang=en（口径=修复师英文页实况） */
     var createBtn = document.getElementById("create-entry");
     if (createBtn) createBtn.setAttribute("href", (document.documentElement.getAttribute("data-theme") === "real" ? "msp-studio-real.html" : "msp-studio-virtual.html") + (en ? "?lang=en" : ""));
-    setBuy(boosterBuy, en, buys.length - 1, en ? (boosterBuy.getAttribute("data-label-en") || "Buy Booster") : L("buy-alipay"));
+    boosterBuy.removeAttribute("href");
+    boosterBuy.removeAttribute("data-pending");
+    boosterBuy.removeAttribute("aria-disabled");
+    boosterBuy.setAttribute("tabindex", "0");
+    boosterBuy.setAttribute("role", "button");
+    boosterBuy.textContent = en ? "Simulate booster purchase" : "模拟购买加油包";
     try { sessionStorage.setItem("msp-lang", lang); } catch (e2) { /* 无痕模式忽略 */ }
   }
-  for (var m = 0; m < periodSegs.length; m++) {
-    periodSegs[m].addEventListener("click", function () { period = this.getAttribute("data-period"); render(); });
-  }
   if (globe) globe.addEventListener("click", function () { lang = lang === "zh" ? "en" : "zh"; render(); });
-  /* 接通前按钮：拦截点击（防任何出站跳转），页内提示代替导航（仅中文 RMB 态给话术） */
+  var RMB_NOTE_DEFAULT = rmbNote ? rmbNote.textContent : "";
+  function buyLocal(sku) {
+    if (window.MSPBilling) window.MSPBilling.openCheckout(sku);
+    else rmbNote.textContent = lang === "en" ? "Local checkout is unavailable. Please refresh." : "本地模拟支付暂不可用，请刷新页面。";
+  }
   for (var b = 0; b < buys.length; b++) {
     buys[b].addEventListener("click", function (ev) {
-      if (this.getAttribute("data-pending") === "1") {
-        ev.preventDefault();
-        if (rmbNote && lang === "zh" && period !== "y12") rmbNote.textContent = "已记下你的选择：支付宝一次性支付接入中，开通后即可下单；想现在买可点右上角地球图标切英文（美元 · PayPal）。";
-      }
+      ev.preventDefault();
+      buyLocal(this.getAttribute("data-sku"));
+    });
+    buys[b].addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); this.click(); }
     });
   }
   render();
@@ -359,5 +340,5 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) hide(); });
 })();
 </script>
-<script defer src="msp-nav.js"></script></body>
+<script defer src="msp-nav.js"></script><script defer src="msp-footer.js?v=1229-f1"></script><script defer src="msp-billing.js?v=1230-t1"></script></body>
 </html>

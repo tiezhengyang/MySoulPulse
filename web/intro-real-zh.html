@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="msp-scenarios.css">
 <link rel="stylesheet" href="msp-intro-polish.css">
 <script defer src="msp-gallery.js"></script>
-<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css"></head><body>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css?v=1229-j1"></head><body>
 <header class="topbar">
 <div class="brand-group"><a class="brand" href="index.html"><img src="assets/logo-horizontal-pink.png" alt="MySoulPulse"></a>
 <button class="btn" type="button" id="download" aria-haspopup="dialog">下载</button></div>
@@ -15,10 +15,10 @@
 <div class="topbar-right"><a class="globe" href="intro-real-en.html" hreflang="en" aria-label="English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></a>
 <a class="btn btn-primary" href="msp-studio-real.html">开始创作</a></div></header>
 <main><section class="hero">
-<div><h1>你在镜头前，<br><span class="accent">角色在直播间。</span></h1><p class="desc">打开摄像头，从「我的网红」选一个模板。面部跟随你的表情和动作实时变化，点击缩略图即可切换。</p>
-<div class="cta-row"><a class="btn btn-primary" href="msp-studio-real.html">进入真人工作台　→</a>
+<div><h1>你在镜头前，<br><span class="accent">角色在直播间。</span></h1><p class="desc">专为直播与短视频打造的实时 AI 换脸工具：实时换脸，开播即换，画面即出</p>
+<div class="cta-row"><a class="btn btn-primary" href="msp-studio-real.html">马上开播　→</a>
 <a class="btn btn-outline" href="roles.html?lang=zh&amp;from=real#edit">创建我的人设</a></div>
-<div class="hero-notes"><p>预览仅在本机显示，不会自动推流。</p></div></div>
+</div>
 <div data-msp-gallery class="hero-window" aria-label="数字人示例"></div>
 </section>
 <section class="landing-section scenario" id="streaming" aria-labelledby="streaming-title">
@@ -190,4 +190,4 @@ const modal=document.getElementById('dl');
 document.getElementById('download').onclick=()=>modal.showModal();
 modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()};
 try{sessionStorage.setItem('msp-theme','real')}catch{}
-</script><script defer src="msp-nav.js"></script></body></html>
+</script><script defer src="msp-nav.js"></script><script defer src="msp-footer.js?v=1229-f1"></script></body></html>

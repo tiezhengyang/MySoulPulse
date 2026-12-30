@@ -32,7 +32,7 @@ details.devbox summary { font-weight: 650; font-size: 14px; cursor: pointer; }
 .devbox pre { background: rgba(0,0,0,.05); padding: 10px; border-radius: 8px; font-size: 12px; overflow: auto; max-height: 220px; }
 @media (max-width: 640px) { .acc-grid { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css"></head>
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css?v=1229-j1"><link rel="stylesheet" href="msp-billing.css?v=1230-t1"></head>
 <body>
 <header></header>
 <p id="msg" class="auth-msg" role="status"></p><main class="acc-wrap" id="main" hidden>
@@ -65,7 +65,7 @@ details.devbox summary { font-weight: 650; font-size: 14px; cursor: pointer; }
   </div>
 
   <details class="devbox">
-    <summary>开发测试区 · 模拟下单/支付/回调（仅本地测试，非正式购买入口）</summary>
+    <summary>开发测试区 · 原有人民币模拟订单（仅本地测试，非正式购买入口）</summary>
     <div class="plans" id="plans"></div>
     <p class="hint">流程：下单（服务端绑定当前登录账户）→ 模拟收银（成功/失败）→ 触发支付回调 → 刷新看分账。重复回调不会重复入账。</p>
     <pre id="devlog" hidden></pre>
@@ -108,4 +108,4 @@ async function initDev() {
 }
 
   document.querySelector('.devbox').addEventListener('toggle',function(){if(this.open&&!PLANS.length)initDev().catch(()=>dev("—"))})
-  </script><script defer src="msp-account.js"></script><script defer src="msp-nav.js"></script></body></html>
+  </script><script defer src="msp-account.js?v=1230-t1"></script><script defer src="msp-nav.js"></script><script defer src="msp-footer.js?v=1229-f1"></script><script defer src="msp-billing.js?v=1230-t1"></script></body></html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="virtual">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI虚拟直播工作台 · MySoulPulse</title>
+<script>
+// T-MSP-VLIVE-1229：先于渲染读参数——?lang=en 切英文；?output=1 进纯净输出模式（OBS 浏览器源用，只留 9:16 画面区）
+(()=>{const q=new URLSearchParams(location.search);
+if(q.get('lang')==='en')document.documentElement.lang='en';
+if(q.get('output')==='1')document.documentElement.classList.add('is-output');})()
+</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="role-nav.css"><link rel="stylesheet" href="msp-nav.css?v=1229-j1">
+<link rel="stylesheet" href="msp-vplive.css?v=1230-t1">
+<style>/* 主题变量对齐紫色直播介绍页（msp-vpurple 改版后的同一套紫），本工作台独立文件不回写他页 */
+html[data-theme="virtual"] {
+  --pink: #9E7BFF;
+  --pink-strong: #6C3FE8;
+  --pink-wash: rgba(158, 123, 255, 0.14);
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(108, 63, 232, 0.35);
+  --accent-line: rgba(158, 123, 255, 0.55);
+}
+:root { --msp-tone: #6C3FE8; --msp-title: #9E7BFF; --msp-on: #ffffff; }
+html[data-msp] { --brand-tone: #6C3FE8; --on-tone: #ffffff; }
+body #mspBar [aria-current=page] { color: #9E7BFF; }
+</style><link rel="stylesheet" href="msp-billing.css?v=1230-t1"></head>
+<body>
+<header class="msp-bar"></header>
+<main>
+<noscript>请启用 JavaScript 使用 AI 虚拟直播工作台。</noscript>
+<div class="vl-head">
+  <h1 data-i18n="title">AI虚拟直播工作台</h1>
+  <p class="vl-sub" data-i18n="sub">实时交互数字人画面 · 可被 OBS / 直播伴侣采集的干净输出 · 弹幕礼物互动队列</p>
+</div>
+<div class="vl-grid">
+
+  <!-- 9:16 画面区：输出模式下页面唯一可见内容，其余一律不进输出 -->
+  <section class="vl-stage-wrap">
+    <div class="vl-stage" id="vl-stage" aria-label="直播画面">
+      <div class="vl-avatar" id="vl-avatar">
+        <div class="vl-off" id="vl-off">
+          <span class="vl-off-ico" aria-hidden="true">⏻</span>
+          <b data-i18n="offTitle">实时数字人未接通</b>
+          <small data-i18n="offHint">需要后台配置实时交互在线数字人的会话凭证并启动本机代理；接通前这里保持占位，不用其他片段冒充实时画面。</small>
+        </div>
+      </div>
+      <div class="vl-media" id="vl-media" hidden></div>
+      <div class="vl-danmaku" id="vl-danmaku" aria-live="polite"></div>
+      <div class="vl-reply" id="vl-reply" hidden></div>
+      <div class="vl-simtag" id="vl-simtag" hidden data-i18n="simBadge">本机模拟 · 平台未接通</div>
+    </div>
+    <p class="vl-stage-note" data-i18n="stageNote">画面区 9:16 · 输出模式（?output=1）下页面只显示这一块</p>
+  </section>
+
+  <aside class="vl-side">
+    <section class="vl-panel" aria-labelledby="vl-h-live">
+      <h2 id="vl-h-live"><span class="vl-num" aria-hidden="true">1</span><span data-i18n="p1">实时交互数字人</span></h2>
+      <p class="vl-state"><span class="vl-dot off" id="vl-live-dot"></span><b id="vl-live-text" data-i18n="p1state">未接通</b></p>
+      <p class="vl-note" data-i18n="p1note">接通条件：后台注入在线会话地址与凭证（环境变量 MSP_LIVE_SESSION_URL / MSP_LIVE_ACCESS_TOKEN），启动本机代理 msp-live.mjs 后点「尝试连接」。页面不存任何凭证；模型服务名只允许出现在后台配置文件。</p>
+      <button class="vl-btn" type="button" id="vl-connect" data-i18n="p1btn">尝试连接</button>
+      <div class="vl-local">
+        <label for="vl-host" data-i18n="hostLabel">本地演示主播</label>
+        <select id="vl-host">
+          <option value="11">小满</option><option value="12">阿棠</option><option value="13">星野</option><option value="14">洛可</option><option value="15">晚风</option>
+          <option value="16">米茶</option><option value="17">温言</option><option value="18">澄川</option><option value="19">苏芮</option><option value="20">白露</option>
+        </select>
+        <button class="vl-btn" type="button" id="vl-local-toggle" aria-pressed="false">开启本地演示画面</button>
+        <p class="vl-note" data-i18n="localNote">本地演示仅播放主播样片并显示互动回应，不代表已接通实时数字人。</p>
+      </div>
+    </section>
+
+    <section class="vl-panel" aria-labelledby="vl-h-out">
+      <h2 id="vl-h-out"><span class="vl-num" aria-hidden="true">2</span><span data-i18n="p2">直播输出（纯净画面）</span></h2>
+      <p class="vl-state"><span class="vl-dot ready"></span><b data-i18n="p2state">输出已就绪、待 OBS 实采验证</b></p>
+      <p class="vl-note" data-i18n="p2note">纯净输出只含左侧 9:16 画面区：控制栏、导航、页脚全不进输出；尺寸稳定，窗口采集或浏览器源均可，地址如下。</p>
+      <a class="vl-btn" id="vl-open-output" href="?output=1" target="_blank" rel="noopener" data-i18n="p2btn">打开纯净输出画面</a>
+      <p class="vl-url"><code id="vl-output-url"></code></p>
+    </section>
+
+    <section class="vl-panel" aria-labelledby="vl-h-dm">
+      <h2 id="vl-h-dm"><span class="vl-num" aria-hidden="true">3</span><span data-i18n="p3">弹幕与礼物</span></h2>
+      <p class="vl-badge-sim" data-i18n="simBadge">本机模拟 · 平台未接通</p>
+      <div class="vl-platforms" role="radiogroup" aria-label="平台选择">
+        <label class="vl-plat"><input type="radio" name="vl-platform" value="douyin" checked><span data-i18n="platDouyin">抖音</span><i class="vl-tagoff" data-i18n="notConn">未接通</i></label>
+        <label class="vl-plat"><input type="radio" name="vl-platform" value="tiktok"><span>TikTok</span><i class="vl-tagoff" data-i18n="notConn">未接通</i></label>
+      </div>
+      <p class="vl-note" data-i18n="p3note">两个平台的真实接口均未接入，本页不做任何抓取；下方输入仅为本机模拟注入，用来联调互动队列。</p>
+      <div class="vl-sim">
+        <input id="vl-dm-text" maxlength="60" placeholder="输入模拟弹幕内容" data-i18n-ph="p3ph" aria-label="模拟弹幕内容">
+        <button class="vl-btn" type="button" id="vl-dm-send" data-i18n="p3send">发送弹幕</button>
+      </div>
+      <div class="vl-gifts" aria-label="模拟礼物">
+        <button type="button" class="vl-gift" data-gift="小星星" data-gift-en="Little Star">🌟 <span data-i18n="giftStar">小星星</span></button>
+        <button type="button" class="vl-gift" data-gift="玫瑰" data-gift-en="Rose">🌹 <span data-i18n="giftRose">玫瑰</span></button>
+        <button type="button" class="vl-gift" data-gift="火箭" data-gift-en="Rocket">🚀 <span data-i18n="giftRocket">火箭</span></button>
+      </div>
+      <details class="vl-events">
+        <summary data-i18n="eventTitle">识别不同平台的模拟事件</summary>
+        <p class="vl-note" data-i18n="eventNote">自动识别抖音、TikTok、快手、YouTube、Twitch 的弹幕和礼物。进入、点赞等事件不会打断互动队列。</p>
+        <button class="vl-btn" type="button" id="vl-event-sample" data-i18n="eventSample">填入多平台示例</button>
+        <textarea id="vl-event-input" rows="5" aria-label="JSON"></textarea>
+        <button class="vl-btn" type="button" id="vl-event-send" data-i18n="eventSend">识别并加入队列</button>
+        <p class="vl-note" id="vl-event-status" role="status"></p>
+      </details>
+    </section>
+
+    <section class="vl-panel" aria-labelledby="vl-h-q">
+      <h2 id="vl-h-q"><span class="vl-num" aria-hidden="true">4</span><span data-i18n="p4">互动队列（严格串行）</span></h2>
+      <p class="vl-queue-state" id="vl-queue-state" data-i18n="qEmpty">回应中 0 条 + 等待 0 条</p>
+      <ol class="vl-queue" id="vl-queue"></ol>
+      <p class="vl-note" data-i18n="p4note">当前一条（弹幕或礼物）的回应流程未结束，绝不开始下一条、不打断；回应结束（含模拟时长走完）才出队。</p>
+    </section>
+  </aside>
+</div>
+</main>
+<footer class="msp-footer"><strong>MySoulPulse</strong><a href="pricing.html?theme=virtual&amp;lang=zh" data-i18n="footPricing">定价</a><span data-i18n="footContact">联系方式：15994756500</span><span>Copyright © 星造娱乐传媒（深圳）有限公司</span><a id="vl-terms" href="msp-terms.html" data-i18n="footTerms">企业服务条款</a></footer>
+<script defer src="msp-vplive.js?v=1230-t1"></script>
+<script defer src="msp-nav.js"></script>
+<script defer src="msp-billing.js?v=1230-t1"></script></body></html>
